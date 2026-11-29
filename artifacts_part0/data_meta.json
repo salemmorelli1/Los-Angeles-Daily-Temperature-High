@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1.0-pacific-complete-day",
-  "fetched_at": "2026-11-28T21:50:37.462574",
-  "historical_rows": 3253,
+  "fetched_at": "2026-11-29T21:53:48.285373",
+  "historical_rows": 3254,
   "historical_start": "2018-01-01",
-  "historical_end": "2026-11-27",
+  "historical_end": "2026-11-28",
   "historical_columns": [
     "temp_high_f",
     "temp_low_f",
@@ -29,7 +29,7 @@
     "wind_speed_mean_mph"
   ],
   "obs_rows": 500,
-  "nws_forecast_days": 7,
+  "nws_forecast_days": 8,
   "om_forecast_days": 7,
   "lat": 33.9425,
   "lon": -118.4081,
