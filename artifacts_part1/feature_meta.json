@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0-calendar-targets-purged",
-  "built_at": "2026-12-01T04:54:28.157877",
-  "n_rows": 3255,
+  "built_at": "2026-12-02T12:35:51.197110",
+  "n_rows": 3257,
   "feature_cols": [
     "temp_high_f",
     "temp_low_f",
@@ -147,28 +147,28 @@
   "target_variable": "temp_high_f",
   "date_range": {
     "start": "2018-01-01",
-    "end": "2026-11-29"
+    "end": "2026-12-01"
   },
   "splits": {
     "train_start": "2018-01-01",
-    "train_end": "2024-03-24",
-    "train_effective_end": "2024-03-19",
-    "val_start": "2024-03-25",
-    "val_end": "2025-07-24",
-    "val_effective_end": "2025-07-19",
-    "test_start": "2025-07-25",
-    "test_end": "2026-11-24",
+    "train_end": "2024-03-25",
+    "train_effective_end": "2024-03-20",
+    "val_start": "2024-03-26",
+    "val_end": "2025-07-26",
+    "val_effective_end": "2025-07-21",
+    "test_start": "2025-07-27",
+    "test_end": "2026-11-26",
     "purge_days": 5,
-    "n_train": 2275,
-    "n_train_after_purge": 2270,
-    "n_val": 487,
-    "n_val_after_purge": 482,
+    "n_train": 2276,
+    "n_train_after_purge": 2271,
+    "n_val": 488,
+    "n_val_after_purge": 483,
     "n_test": 488,
-    "n_labeled": 3250,
-    "n_feature_rows": 3255,
-    "live_feature_end": "2026-11-29"
+    "n_labeled": 3252,
+    "n_feature_rows": 3257,
+    "live_feature_end": "2026-12-01"
   },
   "alpha_features_merged": true,
-  "alpha_merge_date": "2026-12-01T04:54:29.508359",
+  "alpha_merge_date": "2026-12-02T12:35:52.619979",
   "post_alpha_n_features": 130
 }
