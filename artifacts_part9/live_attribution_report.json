@@ -1,33 +1,33 @@
 {
   "schema_version": "1.4.0-method-cohort",
-  "generated_at": "2026-12-08T03:43:25.519663+00:00",
+  "generated_at": "2026-12-09T00:54:20.674792+00:00",
   "target_clock": "target_date_h = feature_date + h calendar days",
   "cohort": {
     "training_protocol_version": "purged-frozen-regime-v3",
     "selection": "published_current_method_only",
-    "n_rows": 55,
+    "n_rows": 56,
     "excluded_rows": 95
   },
-  "n_prediction_rows": 55,
-  "ledger_n_prediction_rows": 150,
+  "n_prediction_rows": 56,
+  "ledger_n_prediction_rows": 151,
   "skill_min_samples": 30,
   "promote_min_samples": 30,
   "promotion_rule": "30 finite paired forecasts plus the existing validation and paired-loss CI gates; sample size alone is not approval",
   "realized_samples_by_horizon": {
-    "h1": 54,
-    "h3": 52,
-    "h5": 50
+    "h1": 55,
+    "h3": 53,
+    "h5": 51
   },
   "metrics_by_horizon": {
     "h1": {
-      "n_samples": 54,
+      "n_samples": 55,
       "pred_col_used": "forecast_h1",
-      "mae_f": 3.202,
-      "rmse_f": 4.085,
-      "bias_f": -0.135,
-      "n_paired_persistence": 54,
-      "persistence_mae_f": 3.202,
-      "paired_model_mae_f": 3.202,
+      "mae_f": 3.18,
+      "rmse_f": 4.056,
+      "bias_f": -0.096,
+      "n_paired_persistence": 55,
+      "persistence_mae_f": 3.18,
+      "paired_model_mae_f": 3.18,
       "skill_vs_persistence": 0.0,
       "hit_rate": 0.0,
       "paired_loss_delta_mean_f": 0.0,
@@ -37,21 +37,21 @@
       ],
       "paired_loss_delta_ci_method": "moving_block_bootstrap",
       "paired_loss_delta_block_length_rows": 5,
-      "clim_mae_f": 4.707,
-      "skill_vs_climatology": 0.3198,
-      "n_paired_climatology": 54,
-      "bnn_coverage_90pct": 0.8519,
-      "bnn_n_samples": 54
+      "clim_mae_f": 4.67,
+      "skill_vs_climatology": 0.319,
+      "n_paired_climatology": 55,
+      "bnn_coverage_90pct": 0.8545,
+      "bnn_n_samples": 55
     },
     "h3": {
-      "n_samples": 52,
+      "n_samples": 53,
       "pred_col_used": "forecast_h3",
-      "mae_f": 6.667,
-      "rmse_f": 8.366,
-      "bias_f": -0.394,
-      "n_paired_persistence": 52,
-      "persistence_mae_f": 6.667,
-      "paired_model_mae_f": 6.667,
+      "mae_f": 6.625,
+      "rmse_f": 8.309,
+      "bias_f": -0.304,
+      "n_paired_persistence": 53,
+      "persistence_mae_f": 6.625,
+      "paired_model_mae_f": 6.625,
       "skill_vs_persistence": 0.0,
       "hit_rate": 0.0,
       "paired_loss_delta_mean_f": 0.0,
@@ -61,78 +61,78 @@
       ],
       "paired_loss_delta_ci_method": "moving_block_bootstrap",
       "paired_loss_delta_block_length_rows": 5,
-      "clim_mae_f": 4.791,
-      "skill_vs_climatology": -0.3917,
-      "n_paired_climatology": 52,
-      "bnn_coverage_90pct": 0.6538,
-      "bnn_n_samples": 52
+      "clim_mae_f": 4.75,
+      "skill_vs_climatology": -0.3946,
+      "n_paired_climatology": 53,
+      "bnn_coverage_90pct": 0.6604,
+      "bnn_n_samples": 53
     },
     "h5": {
-      "n_samples": 50,
+      "n_samples": 51,
       "pred_col_used": "forecast_h5",
-      "mae_f": 7.614,
-      "rmse_f": 9.93,
-      "bias_f": -0.758,
-      "n_paired_persistence": 50,
-      "persistence_mae_f": 8.526,
-      "paired_model_mae_f": 7.614,
-      "skill_vs_persistence": 0.107,
-      "hit_rate": 0.18,
-      "paired_loss_delta_mean_f": -0.912,
+      "mae_f": 7.485,
+      "rmse_f": 9.833,
+      "bias_f": -0.723,
+      "n_paired_persistence": 51,
+      "persistence_mae_f": 8.361,
+      "paired_model_mae_f": 7.485,
+      "skill_vs_persistence": 0.1047,
+      "hit_rate": 0.1765,
+      "paired_loss_delta_mean_f": -0.875,
       "paired_loss_delta_ci95_f": [
-        -2.08,
-        0.024
+        -2.219,
+        0.023
       ],
       "paired_loss_delta_ci_method": "moving_block_bootstrap",
       "paired_loss_delta_block_length_rows": 5,
-      "clim_mae_f": 4.715,
-      "skill_vs_climatology": -0.6149,
-      "n_paired_climatology": 50,
-      "bnn_coverage_90pct": 0.68,
-      "bnn_n_samples": 50
+      "clim_mae_f": 4.674,
+      "skill_vs_climatology": -0.6014,
+      "n_paired_climatology": 51,
+      "bnn_coverage_90pct": 0.6863,
+      "bnn_n_samples": 51
     }
   },
   "model_only_metrics": {
     "h1": {
-      "n_samples": 54,
+      "n_samples": 55,
       "pred_col_used": "forecast_candidate_h1",
-      "mae_f": 3.114,
-      "rmse_f": 3.874,
+      "mae_f": 3.071,
+      "rmse_f": 3.84,
       "bias_f": 0.709
     },
     "h3": {
-      "n_samples": 51,
+      "n_samples": 52,
       "pred_col_used": "forecast_candidate_h3",
-      "mae_f": 5.267,
-      "rmse_f": 6.709,
-      "bias_f": 1.965
+      "mae_f": 5.183,
+      "rmse_f": 6.646,
+      "bias_f": 1.944
     },
     "h5": {
-      "n_samples": 49,
+      "n_samples": 50,
       "pred_col_used": "forecast_candidate_h5",
-      "mae_f": 4.951,
-      "rmse_f": 6.643,
-      "bias_f": 2.035
+      "mae_f": 4.872,
+      "rmse_f": 6.578,
+      "bias_f": 2.015
     }
   },
   "nws_baseline_metrics": {
-    "nws_h1_mae_f": 1.7481481481481476,
-    "nws_h1_rmse_f": 2.270258591895221,
-    "nws_h1_bias_f": 0.6185185185185195,
-    "nws_h1_n_days": 54,
-    "nws_h3_mae_f": 2.369230769230769,
-    "nws_h3_rmse_f": 3.124530733997076,
-    "nws_h3_bias_f": 0.6730769230769239,
-    "nws_h3_n_days": 52,
-    "nws_h5_mae_f": 2.2859999999999996,
-    "nws_h5_rmse_f": 3.0830828727103654,
-    "nws_h5_bias_f": 0.8500000000000009,
-    "nws_h5_n_days": 50
+    "nws_h1_mae_f": 1.7872727272727267,
+    "nws_h1_rmse_f": 2.310175121264422,
+    "nws_h1_bias_f": 0.6781818181818192,
+    "nws_h1_n_days": 55,
+    "nws_h3_mae_f": 2.345283018867924,
+    "nws_h3_rmse_f": 3.0985998055116735,
+    "nws_h3_bias_f": 0.6396226415094348,
+    "nws_h3_n_days": 53,
+    "nws_h5_mae_f": 2.24313725490196,
+    "nws_h5_rmse_f": 3.052739046540747,
+    "nws_h5_bias_f": 0.8313725490196088,
+    "nws_h5_n_days": 51
   },
   "forecast_source_summary": {
     "forecast_source_counts": {
       "persistence": 37,
-      "persistence+blend": 18
+      "persistence+blend": 19
     },
     "nws_anchor_rows": 0,
     "nws_anchor_rows_by_horizon": {
@@ -140,98 +140,98 @@
       "h3": 0,
       "h5": 0
     },
-    "n_prediction_rows": 55,
+    "n_prediction_rows": 56,
     "nws_independence_warning": null
   },
   "summary": {
     "best_horizon": 1,
-    "overall_skill": 0.035666666666666666,
+    "overall_skill": 0.0349,
     "skill_trustworthy": true,
     "skill_status": "EVALUATED",
     "nws_independence_warning": null
   },
   "historical_diagnostics": {
     "selection": "all_retained_rows_mixed_methods_not_promotion_evidence",
-    "n_prediction_rows": 150,
+    "n_prediction_rows": 151,
     "metrics_by_horizon": {
       "h1": {
-        "n_samples": 149,
+        "n_samples": 150,
         "pred_col_used": "forecast_h1",
-        "mae_f": 4.995,
-        "rmse_f": 6.718,
-        "bias_f": -2.703,
-        "n_paired_persistence": 149,
-        "persistence_mae_f": 2.614,
-        "paired_model_mae_f": 4.995,
-        "skill_vs_persistence": -0.9107,
-        "hit_rate": 0.1611,
-        "paired_loss_delta_mean_f": 2.381,
+        "mae_f": 4.975,
+        "rmse_f": 6.697,
+        "bias_f": -2.672,
+        "n_paired_persistence": 150,
+        "persistence_mae_f": 2.61,
+        "paired_model_mae_f": 4.975,
+        "skill_vs_persistence": -0.9061,
+        "hit_rate": 0.16,
+        "paired_loss_delta_mean_f": 2.365,
         "paired_loss_delta_ci95_f": [
-          1.227,
-          3.677
+          1.194,
+          3.647
         ],
         "paired_loss_delta_ci_method": "moving_block_bootstrap",
         "paired_loss_delta_block_length_rows": 5,
-        "clim_mae_f": 3.961,
-        "skill_vs_climatology": -0.2608,
-        "n_paired_climatology": 149,
-        "bnn_coverage_90pct": 0.6913,
-        "bnn_n_samples": 149
+        "clim_mae_f": 3.953,
+        "skill_vs_climatology": -0.2586,
+        "n_paired_climatology": 150,
+        "bnn_coverage_90pct": 0.6933,
+        "bnn_n_samples": 150
       },
       "h3": {
-        "n_samples": 147,
+        "n_samples": 148,
         "pred_col_used": "forecast_h3",
-        "mae_f": 6.832,
-        "rmse_f": 8.635,
-        "bias_f": -2.935,
-        "n_paired_persistence": 147,
-        "persistence_mae_f": 5.0,
-        "paired_model_mae_f": 6.832,
-        "skill_vs_persistence": -0.3665,
-        "hit_rate": 0.1293,
-        "paired_loss_delta_mean_f": 1.832,
+        "mae_f": 6.816,
+        "rmse_f": 8.613,
+        "bias_f": -2.885,
+        "n_paired_persistence": 148,
+        "persistence_mae_f": 4.996,
+        "paired_model_mae_f": 6.816,
+        "skill_vs_persistence": -0.3643,
+        "hit_rate": 0.1284,
+        "paired_loss_delta_mean_f": 1.82,
         "paired_loss_delta_ci95_f": [
-          0.637,
-          3.084
+          0.648,
+          3.082
         ],
         "paired_loss_delta_ci_method": "moving_block_bootstrap",
         "paired_loss_delta_block_length_rows": 5,
-        "clim_mae_f": 4.155,
-        "skill_vs_climatology": -0.6444,
-        "n_paired_climatology": 147,
-        "bnn_coverage_90pct": 0.6327,
-        "bnn_n_samples": 147
+        "clim_mae_f": 4.145,
+        "skill_vs_climatology": -0.6445,
+        "n_paired_climatology": 148,
+        "bnn_coverage_90pct": 0.6351,
+        "bnn_n_samples": 148
       },
       "h5": {
-        "n_samples": 145,
+        "n_samples": 146,
         "pred_col_used": "forecast_h5",
-        "mae_f": 7.478,
-        "rmse_f": 9.431,
-        "bias_f": -2.385,
-        "n_paired_persistence": 145,
-        "persistence_mae_f": 6.227,
-        "paired_model_mae_f": 7.478,
-        "skill_vs_persistence": -0.2009,
-        "hit_rate": 0.1931,
-        "paired_loss_delta_mean_f": 1.251,
+        "mae_f": 7.434,
+        "rmse_f": 9.399,
+        "bias_f": -2.362,
+        "n_paired_persistence": 146,
+        "persistence_mae_f": 6.185,
+        "paired_model_mae_f": 7.434,
+        "skill_vs_persistence": -0.202,
+        "hit_rate": 0.1918,
+        "paired_loss_delta_mean_f": 1.249,
         "paired_loss_delta_ci95_f": [
-          0.113,
-          2.306
+          0.086,
+          2.246
         ],
         "paired_loss_delta_ci_method": "moving_block_bootstrap",
         "paired_loss_delta_block_length_rows": 5,
-        "clim_mae_f": 4.193,
-        "skill_vs_climatology": -0.7833,
-        "n_paired_climatology": 145,
-        "bnn_coverage_90pct": 0.6621,
-        "bnn_n_samples": 145
+        "clim_mae_f": 4.183,
+        "skill_vs_climatology": -0.7773,
+        "n_paired_climatology": 146,
+        "bnn_coverage_90pct": 0.6644,
+        "bnn_n_samples": 146
       }
     },
     "forecast_source_summary": {
       "forecast_source_counts": {
         "blend+nws_anchor": 62,
         "persistence": 44,
-        "persistence+blend": 18,
+        "persistence+blend": 19,
         "blend": 14,
         "blend+persistence": 12
       },
@@ -241,7 +241,7 @@
         "h3": 55,
         "h5": 52
       },
-      "n_prediction_rows": 150,
+      "n_prediction_rows": 151,
       "nws_independence_warning": "NWS anchoring active on ['H=1', 'H=3', 'H=5']. Realized-error metrics are valid but skill comparisons against NWS are not independent for anchored rows. Use model_only_metrics for unbiased model-vs-NWS comparisons."
     }
   },
