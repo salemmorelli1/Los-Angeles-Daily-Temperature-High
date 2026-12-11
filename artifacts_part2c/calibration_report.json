@@ -36,69 +36,69 @@
     "purge_days": 5
   },
   "conformal_quantile_eval_f_by_horizon": {
-    "h1": 5.753425598144531,
-    "h3": 7.401664733886719,
-    "h5": 7.4281005859375
+    "h1": 5.7789154052734375,
+    "h3": 7.411231994628906,
+    "h5": 7.535331726074219
   },
   "conformal_quantile_live_f_by_horizon": {
-    "h1": 5.876441955566406,
-    "h3": 7.630790710449219,
-    "h5": 8.68109130859375
+    "h1": 5.89569091796875,
+    "h3": 7.712684631347656,
+    "h5": 8.623802185058594
   },
   "raw_mc_dropout_calibration_results": {
-    "h1_coverage_90pct": 0.551063829787234,
-    "h1_mean_ci_width_f": 5.77230284670566,
-    "h1_calibration_error": 0.348936170212766,
+    "h1_coverage_90pct": 0.5468085106382978,
+    "h1_mean_ci_width_f": 5.736716461181641,
+    "h1_calibration_error": 0.3531914893617022,
     "h1_n": 470,
     "h3_coverage_90pct": 0.3680851063829787,
-    "h3_mean_ci_width_f": 4.604798109987949,
+    "h3_mean_ci_width_f": 4.581827910402988,
     "h3_calibration_error": 0.5319148936170213,
     "h3_n": 470,
-    "h5_coverage_90pct": 0.44680851063829785,
-    "h5_mean_ci_width_f": 4.989698685991003,
-    "h5_calibration_error": 0.45319148936170217,
+    "h5_coverage_90pct": 0.44893617021276594,
+    "h5_mean_ci_width_f": 4.982704535951005,
+    "h5_calibration_error": 0.4510638297872341,
     "h5_n": 470
   },
   "half_split_calibration_results": {
-    "h1_coverage_90pct": 0.8739130434782608,
-    "h1_mean_ci_width_f": 11.506851196289062,
-    "h1_calibration_error": 0.026086956521739202,
+    "h1_coverage_90pct": 0.8652173913043478,
+    "h1_mean_ci_width_f": 11.557830810546875,
+    "h1_calibration_error": 0.034782608695652195,
     "h1_n": 230,
     "h3_coverage_90pct": 0.8608695652173913,
-    "h3_mean_ci_width_f": 14.803329467773438,
+    "h3_mean_ci_width_f": 14.822463989257812,
     "h3_calibration_error": 0.03913043478260869,
     "h3_n": 230,
     "h5_coverage_90pct": 0.8347826086956521,
-    "h5_mean_ci_width_f": 14.856201171875,
+    "h5_mean_ci_width_f": 15.070663452148438,
     "h5_calibration_error": 0.0652173913043479,
     "h5_n": 230
   },
   "half_split_validation_pass": false,
   "calibration_results": {
     "h1_coverage_90pct": 0.8826086956521739,
-    "h1_mean_ci_width_f": 11.752883911132812,
+    "h1_mean_ci_width_f": 11.7913818359375,
     "h1_calibration_error": 0.017391304347826098,
     "h1_n": 230,
     "h3_coverage_90pct": 0.8826086956521739,
-    "h3_mean_ci_width_f": 15.261581420898438,
+    "h3_mean_ci_width_f": 15.425369262695312,
     "h3_calibration_error": 0.017391304347826098,
     "h3_n": 230,
     "h5_coverage_90pct": 0.8782608695652174,
-    "h5_mean_ci_width_f": 17.3621826171875,
+    "h5_mean_ci_width_f": 17.247604370117188,
     "h5_calibration_error": 0.021739130434782594,
     "h5_n": 230
   },
   "test_coverage_results": {
-    "h1_coverage_90pct": 0.8487394957983193,
-    "h1_mean_ci_width_f": 11.752883911132812,
-    "h1_calibration_error": 0.05126050420168071,
+    "h1_coverage_90pct": 0.8613445378151261,
+    "h1_mean_ci_width_f": 11.7913818359375,
+    "h1_calibration_error": 0.03865546218487392,
     "h1_n": 476,
     "h3_coverage_90pct": 0.8550420168067226,
-    "h3_mean_ci_width_f": 15.261581420898438,
+    "h3_mean_ci_width_f": 15.425369262695312,
     "h3_calibration_error": 0.04495798319327737,
     "h3_n": 476,
     "h5_coverage_90pct": 0.8487394957983193,
-    "h5_mean_ci_width_f": 17.3621826171875,
+    "h5_mean_ci_width_f": 17.247604370117188,
     "h5_calibration_error": 0.05126050420168071,
     "h5_n": 476
   },
@@ -117,7 +117,7 @@
   "horizon_display_flags": {
     "1": {
       "displayable": true,
-      "anchor_delta_f": 2.941,
+      "anchor_delta_f": 1.748,
       "suppressed": false,
       "suppression_reason": null,
       "live_coverage": {
@@ -131,7 +131,7 @@
     },
     "3": {
       "displayable": false,
-      "anchor_delta_f": 0.32,
+      "anchor_delta_f": 2.262,
       "suppressed": true,
       "suppression_reason": "recent_live_undercoverage",
       "live_coverage": {
@@ -145,7 +145,7 @@
     },
     "5": {
       "displayable": false,
-      "anchor_delta_f": 0.82,
+      "anchor_delta_f": 0.564,
       "suppressed": true,
       "suppression_reason": "recent_live_undercoverage",
       "live_coverage": {
