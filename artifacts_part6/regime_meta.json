@@ -1,13 +1,13 @@
 {
   "schema_version": "1.3.0-purged-frozen-regime",
   "fit_date": "2026-12-06T22:00:57.772816+00:00",
-  "decoded_at": "2026-12-11T07:14:52.003983+00:00",
+  "decoded_at": "2026-12-12T07:10:45.876235+00:00",
   "backend": "hmm",
   "hmm_error": null,
   "n_regimes": 3,
   "n_rows_fit": 2274,
-  "n_rows_decoded": 3265,
-  "fit_fraction": 0.6964777947932619,
+  "n_rows_decoded": 3266,
+  "fit_fraction": 0.6962645437844458,
   "fit_end_date": "2024-03-23",
   "forecast_train_effective_end": "2024-03-26",
   "imputation_values": {
@@ -66,8 +66,8 @@
   "state_stats": {
     "REGIME_0": {
       "state_index": 0,
-      "count": 1183,
-      "pct": 0.36232771822358345,
+      "count": 1184,
+      "pct": 0.3625229638701776,
       "means": {
         "temp_high_f": 67.8915690374794,
         "temp_low_f": 49.362902338323224,
@@ -87,7 +87,7 @@
     "REGIME_1": {
       "state_index": 1,
       "count": 1445,
-      "pct": 0.442572741194487,
+      "pct": 0.44243723208818125,
       "means": {
         "temp_high_f": 72.87256695774185,
         "temp_low_f": 61.600426067421004,
@@ -107,7 +107,7 @@
     "REGIME_2": {
       "state_index": 2,
       "count": 637,
-      "pct": 0.19509954058192955,
+      "pct": 0.19503980404164115,
       "means": {
         "temp_high_f": 62.998767034316174,
         "temp_low_f": 53.74530087889272,
