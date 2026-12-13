@@ -47,7 +47,7 @@ import numpy as np
 import pandas as pd
 
 from forecast_protocol import (
-    PACIFIC_TZ, forecast_is_published, pacific_today, pacific_today_timestamp,
+    PACIFIC_TZ, forecast_is_published, issued_nws_highs, pacific_today, pacific_today_timestamp,
     training_lineage_errors,
 )
 
@@ -386,27 +386,8 @@ def check_nws_sanity(row: pd.Series) -> GovernanceCheck:
     NWS deviation alone never blocks publication.
     """
     chk = GovernanceCheck("NWS_SANITY", level="WARN")
-    nws_path = PART0_DIR / "nws_official_forecast.json"
-    if not nws_path.exists():
-        chk.details = {"nws_available": False}
-        chk.message = "NWS forecast not available — skipping NWS sanity check"
-        return chk
-
-    with open(nws_path) as f:
-        nws = json.load(f)
-    daily = nws.get("daily_high_f", {})
-    if not daily:
-        chk.details = {"nws_available": False}
-        chk.message = "NWS daily_high_f is empty"
-        return chk
-
-    feature_date_raw = row.get("feature_date", row.get("decision_date", ""))
-    try:
-        feature_date = pd.Timestamp(feature_date_raw).normalize()
-    except Exception:
-        chk.message = "Cannot parse feature_date for NWS comparison"
-        return chk
-
+    frame = row.to_frame().T
+    as_of = None if forecast_is_published(row) else pd.Timestamp.now(tz="UTC")
     fcast = _forecast_vals(row)
     hard_violations: List[str] = []
     strong_warnings: List[str] = []
@@ -414,10 +395,9 @@ def check_nws_sanity(row: pd.Series) -> GovernanceCheck:
     comparisons: Dict = {}
 
     for h in HORIZONS:
-        target_date = (feature_date + pd.Timedelta(days=h)).strftime("%Y-%m-%d")
-        nws_val = daily.get(target_date)
+        nws_val = issued_nws_highs(frame, h, as_of=as_of).iloc[0]
         fc_val = fcast.get(f"h{h}", float("nan"))
-        if nws_val is None or not np.isfinite(fc_val):
+        if not np.isfinite(nws_val) or not np.isfinite(fc_val):
             continue
         nws_f = float(nws_val)
         dev = abs(fc_val - nws_f)
@@ -442,12 +422,16 @@ def check_nws_sanity(row: pd.Series) -> GovernanceCheck:
         }
 
     chk.details = {
+        "nws_available": bool(comparisons),
+        "uncompared_horizons": [h for h in HORIZONS if f"h{h}" not in comparisons],
         "comparisons": comparisons,
         "soft_warn_deviation_f": NWS_SOFT_WARN_DEVIATION_F,
         "strong_warn_deviation_f": NWS_STRONG_WARN_DEVIATION_F,
         "max_deviation_f": MAX_NWS_DEVIATION_F,
         "soft_notes": soft_notes,
     }
+    if not comparisons:
+        chk.message = "No issued full-day NWS benchmark available for comparison"
     if hard_violations:
         return chk.warn(f"NWS deviation exceeded hard threshold: {'; '.join(hard_violations)}", **chk.details)
     if strong_warnings:

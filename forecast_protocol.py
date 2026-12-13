@@ -15,6 +15,52 @@ PACIFIC_TZ = ZoneInfo("America/Los_Angeles")
 PURGE_DAYS = 5
 TRAINING_PROTOCOL_VERSION = "purged-frozen-regime-v3"
 MIN_PAIRED_SKILL_SAMPLES = 30
+NWS_BENCHMARK_METHOD = "complete-pacific-hourly-v1"
+
+
+def aware_utc(value) -> pd.Timestamp:
+    """Return an absolute instant. An offset-free timestamp has no proven vintage."""
+    try:
+        stamp = pd.Timestamp(value)
+    except (TypeError, ValueError, OverflowError):
+        return pd.NaT
+    return stamp.tz_convert("UTC") if stamp.tzinfo is not None else pd.NaT
+
+
+def snapshot_nws_high(snapshot: dict, day: str, as_of: pd.Timestamp) -> tuple[float, pd.Timestamp] | None:
+    """Read a full-day maximum together with the time that forecast was captured."""
+    if (not isinstance(snapshot, dict) or snapshot.get("source") != "NWS"
+            or snapshot.get("benchmark_method") != NWS_BENCHMARK_METHOD):
+        return None
+    try:
+        target = date.fromisoformat(day)
+        value = float(snapshot["daily_high_f"][day])
+        captured = aware_utc(snapshot["daily_high_captured_at"][day])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+    if not np.isfinite(value) or pd.isna(captured) or captured > as_of:
+        return None
+    today = as_of.tz_convert(PACIFIC_TZ).date()
+    age_days = (today - captured.tz_convert(PACIFIC_TZ).date()).days
+    return (value, captured) if target >= today and age_days <= 1 else None
+
+
+def issued_nws_highs(frame: pd.DataFrame, h: int, *, as_of=None) -> pd.Series:
+    """Select comparable NWS highs available when each forecast was finalized."""
+    value_col, time_col = f"nws_h{h}", f"nws_captured_at_h{h}"
+    if not {value_col, time_col, "nws_benchmark_method"}.issubset(frame.columns):
+        return pd.Series(np.nan, index=frame.index, dtype=float)
+    captured = pd.to_datetime(frame[time_col].map(aware_utc), utc=True)
+    if as_of is None:
+        empty = pd.Series(pd.NaT, index=frame.index, dtype=object)
+        finalized = frame.get("forecast_finalized_at", empty).fillna(frame.get("governance_run_at", empty))
+        cutoff = pd.to_datetime(finalized.map(aware_utc), utc=True)
+    else:
+        cutoff = pd.Series(aware_utc(as_of), index=frame.index, dtype="datetime64[ns, UTC]")
+    values = pd.to_numeric(frame[value_col], errors="coerce").astype(float)
+    earliest = cutoff.dt.tz_convert(PACIFIC_TZ).dt.normalize() - pd.DateOffset(days=1)
+    eligible = frame["nws_benchmark_method"].eq(NWS_BENCHMARK_METHOD) & captured.between(earliest, cutoff)
+    return values.where(eligible & np.isfinite(values))
 
 
 def file_sha256(path: Path) -> str:

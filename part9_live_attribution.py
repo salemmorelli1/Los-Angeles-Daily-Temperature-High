@@ -48,7 +48,7 @@ import numpy as np
 import pandas as pd
 
 from forecast_protocol import (
-    MIN_PAIRED_SKILL_SAMPLES, TRAINING_PROTOCOL_VERSION,
+    MIN_PAIRED_SKILL_SAMPLES, NWS_BENCHMARK_METHOD, TRAINING_PROTOCOL_VERSION, issued_nws_highs,
     moving_block_bootstrap_mean_ci, pacific_today_timestamp, protocol_published_history,
 )
 from weather_http import get_weather
@@ -427,50 +427,29 @@ def climatology_for_dates(dates: pd.Series, clim_map: Dict[int, float]) -> pd.Se
 # ---------------------------------------------------------------------------
 # NWS benchmark — row-level preferred
 # ---------------------------------------------------------------------------
-def compute_nws_accuracy(df_log: pd.DataFrame, nws_forecast: Dict) -> Dict[str, float]:
-    """Compute NWS baseline accuracy for H=1, H=3, H=5.
+def compute_nws_accuracy(
+    df_log: pd.DataFrame, nws_forecast: Optional[Dict] = None, *, as_recorded: bool = False
+) -> Dict[str, float]:
+    """Score frozen benchmark/outcome pairs. A later snapshot cannot supply a missing value.
 
-    Row-level values (nws_h* columns stored by Part 2B on each daily run) are
-    preferred.  This preserves historical NWS accuracy even after
-    nws_official_forecast.json is overwritten on the next daily run.
-    The current nws_official_forecast.json is used only as a fallback for
-    rows that pre-date row-level NWS storage.
+    The optional snapshot argument is retained for older callers. As-recorded
+    diagnostics include historical hourly maxima with unknown day coverage.
     """
-    daily = nws_forecast.get("daily_high_f", {})
-    nws_map = {pd.Timestamp(k).normalize(): float(v) for k, v in daily.items() if pd.notna(v)}
-
-    result: Dict[str, float] = {}
+    result = {}
     for h in HORIZONS:
-        errors: List[float] = []
-        for _, row in df_log.iterrows():
-            realized = pd.to_numeric(
-                pd.Series([row.get(f"realized_h{h}", np.nan)]), errors="coerce"
-            ).iloc[0]
-            if not np.isfinite(realized):
-                continue
-
-            # Prefer row-level NWS value (written by Part 2B at forecast time)
-            row_nws = pd.to_numeric(
-                pd.Series([row.get(f"nws_h{h}", np.nan)]), errors="coerce"
-            ).iloc[0]
-
-            if np.isfinite(row_nws):
-                nws_val = row_nws
-            else:
-                tdate = target_date_for_row(row, h)
-                nws_val = nws_map.get(tdate, np.nan)
-
-            if np.isfinite(nws_val):
-                errors.append(realized - nws_val)
-
-        if not errors:
+        real_col, nws_col = f"realized_h{h}", f"nws_h{h}"
+        if real_col not in df_log or nws_col not in df_log:
             continue
-        err = np.array(errors, dtype=float)
-        result[f"nws_h{h}_mae_f"] = float(np.mean(np.abs(err)))
-        result[f"nws_h{h}_rmse_f"] = float(np.sqrt(np.mean(err ** 2)))
-        result[f"nws_h{h}_bias_f"] = float(np.mean(err))
-        result[f"nws_h{h}_n_days"] = int(len(err))
-
+        real = pd.to_numeric(df_log[real_col], errors="coerce")
+        nws = pd.to_numeric(df_log[nws_col], errors="coerce") if as_recorded else issued_nws_highs(df_log, h)
+        mask = np.isfinite(real) & np.isfinite(nws)
+        if not mask.any():
+            continue
+        err = real[mask] - nws[mask]
+        result[f"nws_h{h}_mae_f"] = float(err.abs().mean())
+        result[f"nws_h{h}_rmse_f"] = float(np.sqrt((err ** 2).mean()))
+        result[f"nws_h{h}_bias_f"] = float(err.mean())
+        result[f"nws_h{h}_n_days"] = int(mask.sum())
     return result
 
 
@@ -652,29 +631,29 @@ def compute_metrics(df_log: pd.DataFrame, clim_df: pd.DataFrame) -> Dict[str, An
 # Rolling skill history
 # ---------------------------------------------------------------------------
 def compute_rolling_skill(df_tape: pd.DataFrame) -> pd.DataFrame:
-    df_tape = add_missing_target_date_columns(df_tape).sort_values(
-        ["feature_date", "decision_date"]
+    """Retrospective MAE on completed target dates in the preceding 30/90 calendar days."""
+    tape = add_missing_target_date_columns(df_tape.copy()).sort_values(
+        ["decision_date", "feature_date"], kind="stable"
     ).reset_index(drop=True)
-    rows = []
-    for i in range(len(df_tape)):
-        row: Dict = {
-            "date": df_tape["decision_date"].iloc[i],
-            "feature_date": df_tape["feature_date"].iloc[i],
-        }
-        for h in HORIZONS:
-            pred_col = _prediction_col_for(df_tape, h)
-            real_col = f"realized_h{h}"
-            if pred_col not in df_tape.columns or real_col not in df_tape.columns:
-                continue
-            for window, label in [(30, "30d"), (90, "90d")]:
-                slc = df_tape.iloc[max(0, i - window + 1) : i + 1]
-                pred = pd.to_numeric(slc[pred_col], errors="coerce")
-                real = pd.to_numeric(slc[real_col], errors="coerce")
-                m = pred.notna() & real.notna()
-                if int(m.sum()) >= 5:
-                    row[f"h{h}_mae_{label}"] = round(float((real[m] - pred[m]).abs().mean()), 3)
-        rows.append(row)
-    return pd.DataFrame(rows)
+    history = tape[["decision_date", "feature_date"]].rename(columns={"decision_date": "date"}).copy()
+    issue_dates = pd.to_datetime(history["date"], errors="coerce").dt.normalize()
+    for h in HORIZONS:
+        pred_col, real_col = _prediction_col_for(tape, h), f"realized_h{h}"
+        if pred_col not in tape or real_col not in tape:
+            continue
+        target_dates = pd.to_datetime(tape[f"target_date_h{h}"], errors="coerce").dt.normalize()
+        pred = pd.to_numeric(tape[pred_col], errors="coerce")
+        real = pd.to_numeric(tape[real_col], errors="coerce")
+        valid = np.isfinite(pred) & np.isfinite(real) & target_dates.ge(issue_dates)
+        errors = (real[valid] - pred[valid]).abs()
+        daily = errors.groupby(target_dates[valid]).agg(["sum", "count"])
+        timeline = daily.index.union(pd.DatetimeIndex(issue_dates.dropna().unique())).sort_values()
+        daily = daily.reindex(timeline, fill_value=0)
+        for window in (30, 90):
+            totals = daily.rolling(f"{window}D", closed="left").sum()
+            mean = totals["sum"] / totals["count"].where(totals["count"] >= 5)
+            history[f"h{h}_mae_{window}d"] = issue_dates.map(mean).round(3)
+    return history
 
 
 def _report_with_stable_generated_at(
@@ -708,7 +687,7 @@ def _report_with_stable_generated_at(
     return report
 
 
-def build_report_core(df_log: pd.DataFrame, df_hist: pd.DataFrame, nws_forecast: Dict) -> Dict[str, Any]:
+def build_report_core(df_log: pd.DataFrame, df_hist: pd.DataFrame, nws_forecast: Optional[Dict] = None) -> Dict[str, Any]:
     """Report the current published method; retain mixed history as diagnostics.
 
     This function performs no network requests or writes. Pages uses exactly
@@ -739,7 +718,8 @@ def build_report_core(df_log: pd.DataFrame, df_hist: pd.DataFrame, nws_forecast:
         "realized_samples_by_horizon": counts,
         "metrics_by_horizon": metrics,
         "model_only_metrics": compute_model_only_metrics(current),
-        "nws_baseline_metrics": compute_nws_accuracy(current, nws_forecast),
+        "nws_benchmark_method": NWS_BENCHMARK_METHOD,
+        "nws_baseline_metrics": compute_nws_accuracy(current),
         "forecast_source_summary": sources,
         "summary": {
             "best_horizon": min(
@@ -755,6 +735,7 @@ def build_report_core(df_log: pd.DataFrame, df_hist: pd.DataFrame, nws_forecast:
             "selection": "all_retained_rows_mixed_methods_not_promotion_evidence",
             "n_prediction_rows": len(df_log),
             "metrics_by_horizon": compute_metrics(df_log, clim_df),
+            "nws_as_recorded_metrics_mixed_coverage": compute_nws_accuracy(df_log, as_recorded=True),
             "forecast_source_summary": forecast_source_summary(df_log),
         },
         "climatology_note": "All-history climatology is retrospective diagnostic evidence, not a frozen point-in-time baseline or a promotion gate.",
@@ -783,14 +764,13 @@ def main() -> int:
         print(f"  H={h}: using column '{col}' for attribution")
 
     df_hist = load_historical()
-    nws_forecast = load_nws_forecast()
 
     df_log = refresh_realizations(df_log, df_hist)
     df_log = compute_persistence_baseline(df_log, df_hist)
 
     # Metrics
     print("[Part 9] Computing attribution metrics...")
-    report_core = build_report_core(df_log, df_hist, nws_forecast)
+    report_core = build_report_core(df_log, df_hist)
     metrics = report_core["metrics_by_horizon"]
     nws_metrics = report_core["nws_baseline_metrics"]
 

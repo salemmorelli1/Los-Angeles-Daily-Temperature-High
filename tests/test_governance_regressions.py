@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
+from forecast_protocol import NWS_BENCHMARK_METHOD
 import part2b_xgb_ensemble as ensemble
 import part3_forecast_governance as governance
 import part9_live_attribution as attribution
@@ -26,8 +27,9 @@ class EnsembleGateTests(unittest.TestCase):
     def test_nws_anchor_requires_better_realized_mae(self) -> None:
         rows = []
         for _ in range(ensemble.NWS_ANCHOR_MIN_REALIZED_SAMPLES):
-            row = {}
+            row = {"nws_benchmark_method": NWS_BENCHMARK_METHOD, "forecast_finalized_at": "2026-01-01T15:00:00Z"}
             for h in ensemble.HORIZONS:
+                row[f"nws_captured_at_h{h}"] = "2026-01-01T14:00:00Z"
                 row[f"realized_h{h}"] = 70.0
                 row[f"forecast_pre_anchor_h{h}"] = 71.0
                 row[f"nws_h{h}"] = 78.0

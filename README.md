@@ -11,6 +11,11 @@ marked as archived, even after a successful backfill or Pages deployment.
 Run `bash verify_audit.sh` in a clean Python 3.12 checkout to reproduce the CPU
 tests, artifact checks and offline publication verification used by CI.
 
+Each row in `artifacts_part9/skill_history.parquet` summarizes absolute forecast
+errors for target days completed before that Los Angeles decision date. Its
+30- and 90-day windows use calendar days. The ledger records the eventual
+outcome but does not track when the archive first made it available.
+
 The [November 4 dashboard audit](docs/FORECAST_DASHBOARD_AUDIT_2026-11-04.md)
 corrects the target-day labels and chart calendar, breaks lines across missing
 forecasts, and explains the recorded persistence fallback beside the forecast.
@@ -117,6 +122,8 @@ Part 6 regime names are intentionally neutral in model features. Physical labels
 
 ### NWS anchoring disclosure
 
+The NWS daily high is the maximum across every hourly forecast period in the Los Angeles calendar day, including 23- and 25-hour days. When a new response covers only part of the day, the pipeline can use a complete forecast captured for the same grid on this or the previous Los Angeles date. The ledger records that original capture time. If coverage cannot be established, the NWS comparison is unavailable for that horizon. Older hourly maxima remain visible in historical diagnostics.
+
 Part 2B may apply an NWS anchoring overlay only when at least 30 paired realized forecasts show that NWS beats the independent pre-anchor model by at least 0.25°F MAE for that horizon. The gate uses at most the latest 90 paired rows and fails closed when evidence is missing. NWS remains available as a fallback when learned forecasts are unavailable. When `forecast_source` contains `nws_anchor`, skill comparisons against NWS are **not independent** for those anchored rows, so Part 9 reports both canonical and pre-anchor model attribution.
 
 
@@ -213,7 +220,7 @@ artifacts_part9/   live_attribution_report.json, attribution_tape.parquet
 |--------|-----------------|--------------|
 | **Open-Meteo Archive** | Historical daily obs 2018–present | `archive-api.open-meteo.com/v1/archive` |
 | **Open-Meteo Forecast** | 7-day gridded forecast | `api.open-meteo.com/v1/forecast` |
-| **NWS API** | Official NWS 7-day text forecast (benchmark) | `api.weather.gov/gridpoints/LOX/148,41/forecast/hourly` |
+| **NWS API** | Full-day highs derived from the official hourly point forecast | `api.weather.gov/gridpoints/LOX/148,41/forecast/hourly` |
 | **NWS KLAX Obs** | Recent KLAX hourly observations | `api.weather.gov/stations/KLAX/observations` |
 | **NOAA ENSO** | Monthly Niño 3.4 anomaly index | `psl.noaa.gov/data/correlation/nina34.anom.data` |
 

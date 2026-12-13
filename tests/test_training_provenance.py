@@ -138,12 +138,13 @@ class EvidenceTests(unittest.TestCase):
     def test_nws_anchor_cannot_count_infinite_model_errors_as_evidence(self):
         rows = []
         for i in range(40):
-            row = {}
+            row = {"nws_benchmark_method": protocol.NWS_BENCHMARK_METHOD, "forecast_finalized_at": "2026-01-01T15:00:00Z"}
             for h in [1, 3, 5]:
                 row.update(
                     {
                         f"forecast_pre_anchor_h{h}": 75.0 if i < 2 else np.inf,
                         f"nws_h{h}": 70.0,
+                        f"nws_captured_at_h{h}": "2026-01-01T14:00:00Z",
                         f"realized_h{h}": 70.0,
                     }
                 )
