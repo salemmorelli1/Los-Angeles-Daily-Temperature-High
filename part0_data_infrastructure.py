@@ -35,7 +35,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from forecast_protocol import pacific_today
+from forecast_protocol import NWS_BENCHMARK_METHOD, PACIFIC_TZ, aware_utc, pacific_today, snapshot_nws_high
 from weather_http import get_weather
 
 # ---------------------------------------------------------------------------
@@ -323,13 +323,8 @@ def verify_nws_grid_point(
     so this checks fresh on every run rather than trusting the hardcoded
     pair indefinitely.
 
-    Deliberately non-blocking: this hits the network for a diagnostic
-    purpose only, so any failure here is logged and swallowed rather than
-    raised -- a transient outage on this one check must never halt the
-    daily production pipeline. This does not change which coordinates get
-    used this run (that would require restarting with the corrected
-    values); it only surfaces drift so it gets caught immediately instead
-    of silently corrupting months of NWS-anchored forecasts again.
+    An unavailable lookup leaves the configured grid in use.
+    A successful lookup supplies the grid for this run, including after drift.
     """
     result: Dict[str, Any] = {
         "checked": False,
@@ -346,6 +341,10 @@ def verify_nws_grid_point(
         live_x = props.get("gridX")
         live_y = props.get("gridY")
 
+        if (not isinstance(live_office, str) or len(live_office) != 3
+                or not live_office.isascii() or not live_office.isalpha()
+                or type(live_x) is not int or type(live_y) is not int):
+            raise ValueError("Incomplete NWS point grid")
         result["checked"] = True
         result["live"] = {"office": live_office, "grid_x": live_x, "grid_y": live_y}
         result["match"] = (
@@ -362,9 +361,7 @@ def verify_nws_grid_point(
                 f"[Part 0] WARNING: NWS grid point has DRIFTED. "
                 f"Hardcoded: {expected_office}/{expected_grid_x},{expected_grid_y} | "
                 f"Live lookup for ({lat},{lon}): {live_office}/{live_x},{live_y}. "
-                f"Update NWS_GRID_X/NWS_GRID_Y in this file's constants block to "
-                f"{live_x}/{live_y} -- every NWS value fetched until then is for the "
-                f"wrong location."
+                f"Using the live grid for this forecast."
             )
     except Exception as exc:
         result["note"] = f"grid check failed (non-blocking): {type(exc).__name__}: {exc}"
@@ -376,54 +373,81 @@ def verify_nws_grid_point(
 # ---------------------------------------------------------------------------
 # NWS: official point forecast (benchmark)
 # ---------------------------------------------------------------------------
+def complete_nws_daily_highs(periods: list) -> Dict[str, float]:
+    """Maxima of complete local calendar days in one NWS hourly forecast."""
+    by_day = {}
+    hour = pd.Timedelta(hours=1)
+    for period in periods:
+        if not isinstance(period, dict):
+            continue
+        start = aware_utc(period.get("startTime"))
+        end = aware_utc(period.get("endTime"))
+        if pd.isna(start) or start != start.floor("h") or end - start != hour:
+            continue
+        raw_temp = period.get("temperature")
+        temp = float(raw_temp) if type(raw_temp) in (int, float) else np.nan
+        unit = period.get("temperatureUnit")
+        if unit == "C":
+            temp = temp * 1.8 + 32.0
+        elif unit != "F":
+            temp = np.nan
+        day = start.tz_convert(PACIFIC_TZ).date()
+        hours = by_day.setdefault(day, {})
+        # A repeated timestamp cannot stand in for a missing hour. Separate
+        # offsets during the autumn clock change are distinct UTC timestamps.
+        hours[start] = temp if start not in hours else np.nan
+
+    highs = {}
+    for day, hours in sorted(by_day.items()):
+        expected = pd.date_range(day, day + timedelta(days=1), freq="h", tz=PACIFIC_TZ, inclusive="left")
+        if hours.keys() == set(expected.tz_convert("UTC")) and all(np.isfinite(t) for t in hours.values()):
+            highs[day.isoformat()] = max(hours.values())
+    return highs
+
+
 def fetch_nws_official_forecast(
     office: str = NWS_OFFICE,
     grid_x: int = NWS_GRID_X,
     grid_y: int = NWS_GRID_Y,
 ) -> Dict[str, Any]:
-    """Pull the NWS official 7-day text forecast for the LA grid point."""
+    """Keep the most recent complete hourly forecast available for each LA date."""
     url = f"{NWS_BASE}/gridpoints/{office}/{grid_x},{grid_y}/forecast/hourly"
     print(f"[Part 0] Fetching NWS official forecast: {url}")
-
+    result = {"source": "NWS", "office": office, "grid_x": grid_x, "grid_y": grid_y,
+              "benchmark_method": NWS_BENCHMARK_METHOD, "raw_period_count": 0}
+    daily_highs = {}
     try:
-        resp = _get(url, headers=NWS_HEADERS)
-        payload = resp.json()
-
-        periods = payload.get("properties", {}).get("periods", [])
-
-        # Aggregate hourly to daily high temps
-        records: Dict[str, List[float]] = {}
-        for period in periods:
-            start = pd.to_datetime(period.get("startTime", "")).date()
-            temp_f = period.get("temperature", None)
-            if temp_f is not None and start:
-                day_str = str(start)
-                records.setdefault(day_str, []).append(float(temp_f))
-
-        daily_highs = {
-            day: max(temps) for day, temps in sorted(records.items())
-        }
-
-        result = {
-            "source": "NWS",
-            "office": office,
-            "grid_x": grid_x,
-            "grid_y": grid_y,
-            "fetched_at": pd.Timestamp.now().isoformat(),
-            "daily_high_f": daily_highs,
-            "raw_period_count": len(periods),
-        }
-        print(f"  → {len(daily_highs)} forecast days from NWS")
-        return result
-
+        resp = _get(url, headers=NWS_HEADERS, params={"units": "us"})
+        periods = resp.json()["properties"]["periods"]
+        daily_highs = complete_nws_daily_highs(periods)
+        result["raw_period_count"] = len(periods)
     except Exception as exc:
         print(f"  [WARN] NWS forecast fetch failed: {exc}")
-        return {
-            "source": "NWS",
-            "fetched_at": pd.Timestamp.now().isoformat(),
-            "daily_high_f": {},
-            "error": str(exc),
-        }
+        result["error"] = str(exc)
+
+    now = pd.Timestamp.now(tz="UTC")
+    today = now.tz_convert(PACIFIC_TZ).date()
+    daily_highs = {day: high for day, high in daily_highs.items() if day >= today.isoformat()}
+    captured_at = {day: now.isoformat() for day in daily_highs}
+    # An afternoon/evening response cannot cover this morning. A complete
+    # forecast captured on this or the previous LA date retains its true vintage.
+    try:
+        previous = load_nws_forecast()
+    except (OSError, ValueError):
+        previous = {}
+    if (isinstance(previous, dict) and previous.get("source") == "NWS"
+            and (previous.get("office"), previous.get("grid_x"), previous.get("grid_y")) == (office, grid_x, grid_y)
+            and isinstance(previous.get("daily_high_f"), dict)):
+        for day in previous["daily_high_f"]:
+            if day in daily_highs:
+                continue
+            record = snapshot_nws_high(previous, day, now)
+            if record is not None:
+                daily_highs[day], captured = record
+                captured_at[day] = captured.isoformat()
+    result.update(fetched_at=now.isoformat(), daily_high_f=daily_highs, daily_high_captured_at=captured_at)
+    print(f"  → {len(daily_highs)} complete forecast days from NWS")
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -686,9 +710,10 @@ def main() -> int:
 
     # Always fetch live data
     df_obs = fetch_klax_observations(days_back=30)
-    nws_forecast = fetch_nws_official_forecast()
-    df_om_forecast = fetch_openmeteo_forecast()
     nws_grid_check = verify_nws_grid_point()
+    grid = nws_grid_check.get("live") or nws_grid_check["expected"]
+    nws_forecast = fetch_nws_official_forecast(grid["office"], grid["grid_x"], grid["grid_y"])
+    df_om_forecast = fetch_openmeteo_forecast()
 
     # Save everything
     save_artifacts(df_historical, df_obs, nws_forecast, df_om_forecast, nws_grid_check)

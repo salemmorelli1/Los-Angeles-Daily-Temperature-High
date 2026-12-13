@@ -49,9 +49,12 @@ import pandas as pd
 
 from forecast_protocol import (
     MIN_PAIRED_SKILL_SAMPLES,
+    NWS_BENCHMARK_METHOD,
+    issued_nws_highs,
     moving_block_bootstrap_mean_ci,
     pacific_today_timestamp,
     purged_labeled_splits,
+    snapshot_nws_high,
 )
 
 warnings.filterwarnings("ignore")
@@ -396,9 +399,12 @@ def evaluate_nws_anchor_skill(
             }
             continue
 
-        paired = df_log[cols].apply(pd.to_numeric, errors="coerce").replace(
-            [np.inf, -np.inf], np.nan
-        ).dropna()
+        paired = df_log[cols].apply(pd.to_numeric, errors="coerce")
+        paired[cols[1]] = issued_nws_highs(df_log, h)
+        paired = paired.replace([np.inf, -np.inf], np.nan).dropna()
+        if "decision_date" in df_log:
+            paired = paired.assign(issue_date=pd.to_datetime(df_log["decision_date"], errors="coerce"))
+            paired = paired.dropna(subset=["issue_date"]).sort_values("issue_date", kind="stable")
         paired = paired.tail(NWS_ANCHOR_LOOKBACK_ROWS)
         n_paired = int(len(paired))
         if n_paired < NWS_ANCHOR_MIN_REALIZED_SAMPLES:
@@ -478,19 +484,27 @@ def load_last_observed_temp() -> Optional[float]:
     return float(vals.iloc[-1]) if len(vals) > 0 else None
 
 
-def load_nws_forecast_for_horizons(feature_date: pd.Timestamp) -> Dict[int, Optional[float]]:
-    """Return NWS forecast high for each horizon's target date."""
+def load_nws_reference_records(feature_date: pd.Timestamp) -> Dict[int, tuple[float, pd.Timestamp]]:
+    """Read each available full-day forecast and its original capture time."""
     nws_path = PART0_DIR / "nws_official_forecast.json"
     if not nws_path.exists():
         return {}
     with open(nws_path) as f:
         nws = json.load(f)
-    daily = nws.get("daily_high_f", {})
-    result: Dict[int, Optional[float]] = {}
+    now = pd.Timestamp.now(tz="UTC")
+    result = {}
     for h in HORIZONS:
         target_date = (feature_date + pd.Timedelta(days=h)).strftime("%Y-%m-%d")
-        result[h] = float(daily[target_date]) if target_date in daily else None
+        record = snapshot_nws_high(nws, target_date, now)
+        if record is not None:
+            result[h] = record
     return result
+
+
+def load_nws_forecast_for_horizons(feature_date: pd.Timestamp) -> Dict[int, Optional[float]]:
+    """Return the available benchmark temperatures for point-forecast callers."""
+    records = load_nws_reference_records(feature_date)
+    return {h: records[h][0] if h in records else None for h in HORIZONS}
 
 
 # ---------------------------------------------------------------------------
@@ -983,6 +997,9 @@ def upsert_log_columns(updates: Dict, decision_date: str, feature_date: str, mod
     if forecast_is_published(df.loc[idx]):
         raise ValueError("Published forecast is immutable; Part 2B cannot overwrite it")
     for col, val in updates.items():
+        if col.startswith("nws_captured_at_h") or col == "nws_benchmark_method":
+            # A CSV with only missing captures is inferred as float on reload.
+            df[col] = df[col].astype("string") if col in df else pd.Series(pd.NA, index=df.index, dtype="string")
         df.loc[idx, col] = val
 
     df.to_csv(_log_path(), index=False)
@@ -1164,7 +1181,8 @@ def main() -> int:
                     lstm_live[f"h{h}"] = float(v)
 
     last_obs = load_last_observed_temp()
-    nws_preds = load_nws_forecast_for_horizons(feature_date)
+    nws_records = load_nws_reference_records(feature_date)
+    nws_preds = {h: record[0] for h, record in nws_records.items()}
     from forecast_protocol import TRAINING_PROTOCOL_VERSION
     nws_anchor_allowed, nws_anchor_skill = evaluate_nws_anchor_skill(
         log, protocol_version=TRAINING_PROTOCOL_VERSION
@@ -1217,6 +1235,7 @@ def main() -> int:
     updates: Dict = {
         "forecast_source": source,
         "forecast_reason": reason,
+        "nws_benchmark_method": NWS_BENCHMARK_METHOD,
     }
     updates.update(anchor_log_fields)
     for h in HORIZONS:
@@ -1227,6 +1246,7 @@ def main() -> int:
         # relying on the current nws_official_forecast.json (which is
         # overwritten on every daily run and loses historical NWS data).
         updates[f"nws_h{h}"] = nws_preds.get(h, np.nan)
+        updates[f"nws_captured_at_h{h}"] = nws_records[h][1].isoformat() if h in nws_records else None
         if f"h{h}" in lstm_live:
             w_xgb = _blend_weight_for_h(blend_weights_xgb, h)
             blend = w_xgb * xgb_live.get(f"h{h}", 0) + \
@@ -1264,6 +1284,7 @@ def main() -> int:
         "nws_anchor_used": bool(anchor_log_fields.get("nws_anchor_used", False)),
         "nws_anchor_details": anchor_details,
         "nws_anchor_skill_gate": nws_anchor_skill,
+        "nws_benchmark_method": NWS_BENCHMARK_METHOD,
         "live_model_skill_gate": model_skill_diagnostics,
         "live_model_skill_protocol_version": TRAINING_PROTOCOL_VERSION,
         "live_model_skill_min_paired": LIVE_SKILL_MIN_REALIZED_SAMPLES,

@@ -65,6 +65,31 @@ def run_attribution(frame, root):
 
 
 class AttributionPublicationTests(unittest.TestCase):
+    def test_rolling_five_day_error_excludes_outcomes_on_or_after_the_decision_date(self):
+        frame = ledger(legacy=0, current=20)
+        cutoff = frame["decision_date"].iloc[11]
+        frame["forecast_h5"] = 70.0
+        frame["realized_h5"] = 72.0
+        frame.loc[frame["target_date_h5"] >= cutoff, "realized_h5"] = 100.0
+        history = attribution.compute_rolling_skill(frame.iloc[::-1]).set_index("date")
+        self.assertEqual(history.loc[cutoff, "h5_mae_30d"], 2.0)
+        self.assertTrue(pd.isna(history.iloc[8]["h5_mae_30d"]))
+
+    def test_rolling_error_uses_calendar_windows_and_finite_pairs(self):
+        frame = ledger(legacy=0, current=100)
+        keep = [0, 59, 60, 62, 65, 70, 75, 80, 90]
+        frame = frame.iloc[keep].copy()
+        last = frame["decision_date"].iloc[-1]
+        frame["forecast_h1"] = 70.0
+        frame["realized_h1"] = 72.0
+        frame.loc[0, "realized_h1"] = 79.0  # Included exactly on the 90-day boundary.
+        frame.loc[59, "realized_h1"] = 76.0  # Outside the 30-day window.
+        frame.loc[60, "realized_h1"] = 75.0  # Included on the 30-day boundary.
+        frame.loc[62, "realized_h1"] = np.inf
+        row = attribution.compute_rolling_skill(frame).set_index("date").loc[last]
+        self.assertEqual(row["h1_mae_30d"], 2.6)
+        self.assertEqual(row["h1_mae_90d"], 4.0)
+
     def test_current_method_does_not_borrow_legacy_sample_size(self):
         with tempfile.TemporaryDirectory() as directory:
             result, report = run_attribution(ledger(), Path(directory))
