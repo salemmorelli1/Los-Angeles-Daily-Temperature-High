@@ -1,46 +1,46 @@
 {
   "schema_version": "1.4.0-temporal-purge-live-skill",
-  "built_at": "2026-12-13T05:42:18.864685",
+  "built_at": "2026-12-15T11:36:25.850107",
   "gate_validation_passed": true,
   "gate_validation_diagnostics": {
     "h1": {
       "passed": true,
       "evidence_available": true,
-      "xgb_val_mae_f": 2.3438939512268573,
-      "persistence_val_mae_f": 2.6171487603305787,
+      "xgb_val_mae_f": 2.347826350890484,
+      "persistence_val_mae_f": 2.60020618556701,
       "required_improvement_f": 0.2
     },
     "h3": {
       "passed": true,
       "evidence_available": true,
-      "xgb_val_mae_f": 3.335972300442782,
-      "persistence_val_mae_f": 4.124173553719008,
+      "xgb_val_mae_f": 3.3108307215110546,
+      "persistence_val_mae_f": 4.0845360824742265,
       "required_improvement_f": 0.2
     },
     "h5": {
       "passed": true,
       "evidence_available": true,
-      "xgb_val_mae_f": 3.458164415280681,
-      "persistence_val_mae_f": 4.50805785123967,
+      "xgb_val_mae_f": 3.465662563363302,
+      "persistence_val_mae_f": 4.491958762886599,
       "required_improvement_f": 0.2
     }
   },
   "bnn_sleeve_recommended": true,
   "val_metrics": {
-    "h1_mae_f": 2.3438939512268573,
-    "h1_rmse_f": 3.147461977063362,
-    "h3_mae_f": 3.335972300442782,
-    "h3_rmse_f": 4.462888246765686,
-    "h5_mae_f": 3.458164415280681,
-    "h5_rmse_f": 4.629211354061249
+    "h1_mae_f": 2.347826350890484,
+    "h1_rmse_f": 3.1377620006087703,
+    "h3_mae_f": 3.3108307215110546,
+    "h3_rmse_f": 4.394083861197273,
+    "h5_mae_f": 3.465662563363302,
+    "h5_rmse_f": 4.5920168712548985
   },
   "test_metrics": {
-    "h1_mae_f": 2.5120811555823503,
-    "h1_rmse_f": 3.453638201216133,
-    "h3_mae_f": 4.112710214731645,
-    "h3_rmse_f": 5.678891750616626,
-    "h5_mae_f": 4.6282928139822825,
-    "h5_rmse_f": 6.415916484679785
+    "h1_mae_f": 2.545843968294105,
+    "h1_rmse_f": 3.4921318430367854,
+    "h3_mae_f": 4.055652079679529,
+    "h3_rmse_f": 5.659978460025236,
+    "h5_mae_f": 4.574070733518017,
+    "h5_rmse_f": 6.278321893991428
   },
   "val_heat_event_diagnostics": {
     "h1": {
@@ -48,121 +48,121 @@
       "n_true_heat_days": 6,
       "predicted_heat_hits": 4,
       "hit_rate": 0.6666666666666666,
-      "heat_mae_f": 3.117203776041665,
-      "heat_bias_f": -3.117203776041665,
+      "heat_mae_f": 3.334399922688801,
+      "heat_bias_f": -3.334399922688801,
       "max_true_f": 93.8,
-      "max_pred_f": 89.63658905029297
+      "max_pred_f": 88.59870910644531
     },
     "h3": {
       "threshold_f": 85.0,
       "n_true_heat_days": 6,
       "predicted_heat_hits": 0,
       "hit_rate": 0.0,
-      "heat_mae_f": 10.70398941040039,
-      "heat_bias_f": -10.70398941040039,
+      "heat_mae_f": 10.729863230387368,
+      "heat_bias_f": -10.729863230387368,
       "max_true_f": 93.8,
-      "max_pred_f": 82.11198425292969
+      "max_pred_f": 82.9291763305664
     },
     "h5": {
       "threshold_f": 85.0,
       "n_true_heat_days": 6,
       "predicted_heat_hits": 0,
       "hit_rate": 0.0,
-      "heat_mae_f": 13.544439697265624,
-      "heat_bias_f": -13.544439697265624,
+      "heat_mae_f": 14.342586263020833,
+      "heat_bias_f": -14.342586263020833,
       "max_true_f": 93.8,
-      "max_pred_f": 77.90975189208984
+      "max_pred_f": 76.61458587646484
     }
   },
   "test_heat_event_diagnostics": {
     "h1": {
       "threshold_f": 85.0,
       "n_true_heat_days": 21,
-      "predicted_heat_hits": 5,
-      "hit_rate": 0.23809523809523808,
-      "heat_mae_f": 7.62726556687128,
-      "heat_bias_f": -7.62726556687128,
+      "predicted_heat_hits": 6,
+      "hit_rate": 0.2857142857142857,
+      "heat_mae_f": 7.528249104817708,
+      "heat_bias_f": -7.528249104817708,
       "max_true_f": 99.1,
-      "max_pred_f": 86.65423583984375
+      "max_pred_f": 87.37299346923828
     },
     "h3": {
       "threshold_f": 85.0,
       "n_true_heat_days": 21,
       "predicted_heat_hits": 0,
       "hit_rate": 0.0,
-      "heat_mae_f": 14.469294230143229,
-      "heat_bias_f": -14.469294230143229,
+      "heat_mae_f": 14.486029125395275,
+      "heat_bias_f": -14.486029125395275,
       "max_true_f": 99.1,
-      "max_pred_f": 81.83330535888672
+      "max_pred_f": 81.85613250732422
     },
     "h5": {
       "threshold_f": 85.0,
       "n_true_heat_days": 21,
       "predicted_heat_hits": 0,
       "hit_rate": 0.0,
-      "heat_mae_f": 16.22971925281343,
-      "heat_bias_f": -16.22971925281343,
+      "heat_mae_f": 16.19640386672247,
+      "heat_bias_f": -16.19640386672247,
       "max_true_f": 99.1,
-      "max_pred_f": 78.68990325927734
+      "max_pred_f": 77.04387664794922
     }
   },
   "persistence_baseline_mae": {
-    "h1": 2.6171487603305787,
-    "h3": 4.124173553719008,
-    "h5": 4.50805785123967
+    "h1": 2.60020618556701,
+    "h3": 4.0845360824742265,
+    "h5": 4.491958762886599
   },
   "xgb_live_predictions": {
-    "h1": 65.82925415039062,
-    "h3": 65.64509582519531,
-    "h5": 65.34468841552734
+    "h1": 69.03375244140625,
+    "h3": 67.03739166259766,
+    "h5": 64.94291687011719
   },
   "canonical_forecast": {
-    "h1": 67.8,
-    "h3": 67.8,
-    "h5": 65.35218048095703
+    "h1": 68.5,
+    "h3": 68.5,
+    "h5": 64.94291687011719
   },
   "forecast_source": "persistence+blend",
-  "forecast_reason": "H1:live_skill_gate_persistence | H3:live_skill_gate_persistence | H5:blend(wxgb=0.90,xgb=65.3,lstm=65.4)",
+  "forecast_reason": "H1:live_skill_gate_persistence | H3:live_skill_gate_persistence | H5:blend(wxgb=1.00,xgb=64.9,lstm=64.5)",
   "blend_weights_xgb": {
     "h1": 0.95,
-    "h3": 0.9,
-    "h5": 0.9
+    "h3": 0.95,
+    "h5": 1.0
   },
   "blend_weight_diagnostics": {
     "h1": {
       "chosen_weight_xgb": 0.95,
       "best_weight_xgb": 0.95,
       "default_weight_xgb": 0.4,
-      "best_mae_f": 2.3404370096896554,
-      "default_mae_f": 2.6008898795919215,
-      "improvement_vs_default_f": 0.2604528699022661,
-      "xgb_only_mae_f": 2.3406458022746635,
-      "lstm_only_mae_f": 2.9955060301435754,
-      "n_common_rows": 470,
+      "best_mae_f": 2.341081590571646,
+      "default_mae_f": 2.4758963310112385,
+      "improvement_vs_default_f": 0.1348147404395923,
+      "xgb_only_mae_f": 2.3418273101418707,
+      "lstm_only_mae_f": 2.7566111322176656,
+      "n_common_rows": 472,
       "reason": "validation_mae_tuned"
     },
     "h3": {
-      "chosen_weight_xgb": 0.9,
-      "best_weight_xgb": 0.9,
+      "chosen_weight_xgb": 0.95,
+      "best_weight_xgb": 0.95,
       "default_weight_xgb": 0.4,
-      "best_mae_f": 3.30761726217067,
-      "default_mae_f": 3.4243279883202087,
-      "improvement_vs_default_f": 0.11671072614953859,
-      "xgb_only_mae_f": 3.315568271393472,
-      "lstm_only_mae_f": 3.6439871589173665,
-      "n_common_rows": 470,
+      "best_mae_f": 3.2876200385012875,
+      "default_mae_f": 3.464934311882924,
+      "improvement_vs_default_f": 0.1773142733816364,
+      "xgb_only_mae_f": 3.2883638010186664,
+      "lstm_only_mae_f": 3.7405943159329693,
+      "n_common_rows": 472,
       "reason": "validation_mae_tuned"
     },
     "h5": {
-      "chosen_weight_xgb": 0.9,
-      "best_weight_xgb": 0.9,
+      "chosen_weight_xgb": 1.0,
+      "best_weight_xgb": 1.0,
       "default_weight_xgb": 0.4,
-      "best_mae_f": 3.4455926635417526,
-      "default_mae_f": 3.5063182522388217,
-      "improvement_vs_default_f": 0.06072558869706901,
-      "xgb_only_mae_f": 3.449955166755839,
-      "lstm_only_mae_f": 3.64542660652323,
-      "n_common_rows": 470,
+      "best_mae_f": 3.4612867371510654,
+      "default_mae_f": 3.605014859215688,
+      "improvement_vs_default_f": 0.1437281220646227,
+      "xgb_only_mae_f": 3.4612867371510654,
+      "lstm_only_mae_f": 3.849038628400382,
+      "n_common_rows": 472,
       "reason": "validation_mae_tuned"
     }
   },
@@ -178,11 +178,11 @@
     "h1": {
       "pre_anchor_source": "unavailable",
       "candidate_source": "blend",
-      "candidate_f": 65.95894584655761,
+      "candidate_f": 69.00775413513185,
       "blend_weight_xgb": null,
       "pre_anchor_f": null,
       "nws_f": null,
-      "final_f": 67.8,
+      "final_f": 68.5,
       "anchor_applied": false,
       "anchor_delta_f": null,
       "reason": "H1:live_skill_gate_persistence",
@@ -191,11 +191,11 @@
     "h3": {
       "pre_anchor_source": "unavailable",
       "candidate_source": "blend",
-      "candidate_f": 65.72984313964844,
+      "candidate_f": 66.98166122436524,
       "blend_weight_xgb": null,
       "pre_anchor_f": null,
       "nws_f": 72.0,
-      "final_f": 67.8,
+      "final_f": 68.5,
       "anchor_applied": false,
       "anchor_delta_f": null,
       "reason": "H3:live_skill_gate_persistence",
@@ -204,14 +204,14 @@
     "h5": {
       "pre_anchor_source": "blend",
       "candidate_source": "blend",
-      "candidate_f": 65.35218048095703,
-      "blend_weight_xgb": 0.9,
-      "pre_anchor_f": 65.35218048095703,
-      "nws_f": 74.0,
-      "final_f": 65.35218048095703,
+      "candidate_f": 64.94291687011719,
+      "blend_weight_xgb": 1.0,
+      "pre_anchor_f": 64.94291687011719,
+      "nws_f": 75.0,
+      "final_f": 64.94291687011719,
       "anchor_applied": false,
       "anchor_delta_f": 0.0,
-      "reason": "H5:blend(wxgb=0.90,xgb=65.3,lstm=65.4)",
+      "reason": "H5:blend(wxgb=1.00,xgb=64.9,lstm=64.5)",
       "anchor_allowed_by_skill_gate": false
     }
   },
@@ -219,7 +219,7 @@
     "h1": {
       "enabled": false,
       "reason": "nws_not_better",
-      "n_paired": 59,
+      "n_paired": 60,
       "lookback_rows": 90,
       "model_pre_anchor_mae_f": NaN,
       "nws_mae_f": NaN,
@@ -229,7 +229,7 @@
     "h3": {
       "enabled": false,
       "reason": "nws_not_better",
-      "n_paired": 59,
+      "n_paired": 60,
       "lookback_rows": 90,
       "model_pre_anchor_mae_f": NaN,
       "nws_mae_f": NaN,
@@ -239,7 +239,7 @@
     "h5": {
       "enabled": false,
       "reason": "nws_not_better",
-      "n_paired": 59,
+      "n_paired": 60,
       "lookback_rows": 90,
       "model_pre_anchor_mae_f": NaN,
       "nws_mae_f": NaN,
@@ -252,14 +252,14 @@
     "h1": {
       "enabled": false,
       "reason": "skill_not_established",
-      "n_paired": 58,
+      "n_paired": 60,
       "lookback_rows": 90,
-      "candidate_mae_f": 3.0346827868757593,
-      "persistence_mae_f": 3.1206896551724133,
-      "mean_paired_loss_delta_f": -0.08600686829665374,
+      "candidate_mae_f": 3.0025916035970064,
+      "persistence_mae_f": 3.1349999999999993,
+      "mean_paired_loss_delta_f": -0.13240839640299254,
       "loss_delta_ci95_f": [
-        -0.620945167377074,
-        0.5294573476396796
+        -0.5939991138776122,
+        0.48438322480519774
       ],
       "bootstrap_block_length_rows": 5,
       "bootstrap_replicates": 2000
@@ -267,14 +267,14 @@
     "h3": {
       "enabled": false,
       "reason": "skill_not_established",
-      "n_paired": 55,
+      "n_paired": 57,
       "lookback_rows": 90,
-      "candidate_mae_f": 5.102874901511454,
-      "persistence_mae_f": 6.352727272727273,
-      "mean_paired_loss_delta_f": -1.24985237121582,
+      "candidate_mae_f": 4.982727365326465,
+      "persistence_mae_f": 6.215789473684211,
+      "mean_paired_loss_delta_f": -1.233062108357747,
       "loss_delta_ci95_f": [
-        -2.691956246982924,
-        0.4896619337255315
+        -2.6536989091572014,
+        0.3899835198385658
       ],
       "bootstrap_block_length_rows": 5,
       "bootstrap_replicates": 2000
@@ -282,14 +282,14 @@
     "h5": {
       "enabled": true,
       "reason": "paired_skill_ci_below_zero",
-      "n_paired": 53,
+      "n_paired": 55,
       "lookback_rows": 90,
-      "candidate_mae_f": 4.828657762059627,
-      "persistence_mae_f": 7.967924528301887,
-      "mean_paired_loss_delta_f": -3.139266766242261,
+      "candidate_mae_f": 4.687863991477273,
+      "persistence_mae_f": 7.749090909090909,
+      "mean_paired_loss_delta_f": -3.061226917613636,
       "loss_delta_ci95_f": [
-        -5.117002608821077,
-        -1.1655706871680485
+        -4.8897525064295,
+        -1.1732995915846378
       ],
       "bootstrap_block_length_rows": 5,
       "bootstrap_replicates": 2000
@@ -301,247 +301,247 @@
     "h1": [
       {
         "feature": "temp_high_f",
-        "importance": 0.2223643958568573
+        "importance": 0.23352648317813873
       },
       {
         "feature": "feels_like_max_f",
-        "importance": 0.07920978963375092
+        "importance": 0.08205652236938477
       },
       {
         "feature": "temp_mean_f",
-        "importance": 0.07621870934963226
+        "importance": 0.07551270723342896
       },
       {
         "feature": "season",
-        "importance": 0.02796044759452343
+        "importance": 0.02720295451581478
       },
       {
         "feature": "diurnal_range_f",
-        "importance": 0.015198788605630398
-      },
-      {
-        "feature": "dew_depression_f",
-        "importance": 0.012379363179206848
+        "importance": 0.012812327593564987
       },
       {
         "feature": "month_cos",
-        "importance": 0.012280277907848358
+        "importance": 0.012504618614912033
       },
       {
         "feature": "temp_high_f_roll30_min",
-        "importance": 0.010952389799058437
+        "importance": 0.012157192453742027
+      },
+      {
+        "feature": "dew_depression_f",
+        "importance": 0.011833295226097107
       },
       {
         "feature": "temp_anomaly_vs_30d",
-        "importance": 0.009699869900941849
-      },
-      {
-        "feature": "alpha_temp_mom_7d",
-        "importance": 0.009325307793915272
-      },
-      {
-        "feature": "cloud_cover_mean_pct",
-        "importance": 0.008749193511903286
-      },
-      {
-        "feature": "temp_high_f_roll3_mean",
-        "importance": 0.008655447512865067
-      },
-      {
-        "feature": "humidity_min_pct",
-        "importance": 0.00807095319032669
+        "importance": 0.011079172603785992
       },
       {
         "feature": "temp_high_f_roll7_min",
-        "importance": 0.007933652959764004
-      },
-      {
-        "feature": "dew_depression_lag1",
-        "importance": 0.007879200391471386
-      },
-      {
-        "feature": "temp_high_f_roll14_min",
-        "importance": 0.007546140346676111
-      },
-      {
-        "feature": "wind_sin_lag1",
-        "importance": 0.007443249691277742
-      },
-      {
-        "feature": "alpha_temp_mom_3d",
-        "importance": 0.007403456140309572
-      },
-      {
-        "feature": "temp_low_f",
-        "importance": 0.007372119929641485
+        "importance": 0.00966094620525837
       },
       {
         "feature": "alpha_days_from_peak",
-        "importance": 0.007333001587539911
+        "importance": 0.008576922118663788
+      },
+      {
+        "feature": "cloud_cover_mean_pct",
+        "importance": 0.008427420631051064
+      },
+      {
+        "feature": "humidity_min_pct",
+        "importance": 0.008364745415747166
+      },
+      {
+        "feature": "dew_depression_lag1",
+        "importance": 0.008135280571877956
+      },
+      {
+        "feature": "alpha_temp_mom_3d",
+        "importance": 0.00802463386207819
+      },
+      {
+        "feature": "temp_low_f_lag2",
+        "importance": 0.007913288660347462
+      },
+      {
+        "feature": "alpha_temp_mom_7d",
+        "importance": 0.007764364127069712
+      },
+      {
+        "feature": "temp_high_f_roll3_mean",
+        "importance": 0.007651800289750099
+      },
+      {
+        "feature": "temp_high_f_roll14_min",
+        "importance": 0.007103664334863424
+      },
+      {
+        "feature": "pressure_max_hpa",
+        "importance": 0.006786320358514786
       }
     ],
     "h3": [
       {
         "feature": "temp_high_f_roll30_min",
-        "importance": 0.16793909668922424
-      },
-      {
-        "feature": "season",
-        "importance": 0.11484245955944061
+        "importance": 0.13287575542926788
       },
       {
         "feature": "temp_high_f_roll14_min",
-        "importance": 0.07799708098173141
+        "importance": 0.09849268198013306
+      },
+      {
+        "feature": "season",
+        "importance": 0.09339916706085205
       },
       {
         "feature": "alpha_days_from_peak",
-        "importance": 0.06790247559547424
-      },
-      {
-        "feature": "regime_REGIME_1_lag1",
-        "importance": 0.026796413585543633
+        "importance": 0.0699671134352684
       },
       {
         "feature": "temp_high_f",
-        "importance": 0.02378624491393566
-      },
-      {
-        "feature": "temp_mean_f",
-        "importance": 0.019041288644075394
+        "importance": 0.020402736961841583
       },
       {
         "feature": "temp_high_f_roll7_min",
-        "importance": 0.015682728961110115
+        "importance": 0.018862292170524597
       },
       {
-        "feature": "precip_hours",
-        "importance": 0.012170503847301006
-      },
-      {
-        "feature": "temp_high_f_roll3_mean",
-        "importance": 0.011393637396395206
-      },
-      {
-        "feature": "dew_point_mean_f_lag3",
-        "importance": 0.010730610229074955
-      },
-      {
-        "feature": "alpha_high_pressure_days",
-        "importance": 0.0097865741699934
+        "feature": "temp_mean_f",
+        "importance": 0.017389073967933655
       },
       {
         "feature": "temp_low_f_lag3",
-        "importance": 0.009590779431164265
+        "importance": 0.013338935561478138
+      },
+      {
+        "feature": "regime_REGIME_0_lag1",
+        "importance": 0.01317453384399414
+      },
+      {
+        "feature": "dew_point_mean_f_lag3",
+        "importance": 0.012276976369321346
+      },
+      {
+        "feature": "temp_high_f_roll14_mean",
+        "importance": 0.011939648538827896
       },
       {
         "feature": "temp_high_f_roll3_min",
-        "importance": 0.009176156483590603
+        "importance": 0.011063027195632458
       },
       {
         "feature": "et0_in",
-        "importance": 0.008794941008090973
+        "importance": 0.009378232061862946
       },
       {
-        "feature": "doy_cos",
-        "importance": 0.008643272332847118
+        "feature": "month_sin",
+        "importance": 0.009258757345378399
       },
       {
-        "feature": "dew_depression_f",
-        "importance": 0.008375165052711964
+        "feature": "precip_hours",
+        "importance": 0.009014206007122993
+      },
+      {
+        "feature": "temp_high_f_roll3_mean",
+        "importance": 0.008514303714036942
       },
       {
         "feature": "wind_sin_lag1",
-        "importance": 0.007590883877128363
+        "importance": 0.008462103083729744
+      },
+      {
+        "feature": "alpha_high_pressure_days",
+        "importance": 0.008321799337863922
+      },
+      {
+        "feature": "feels_like_max_f",
+        "importance": 0.007909041829407215
       },
       {
         "feature": "solar_radiation_mj",
-        "importance": 0.00758188683539629
-      },
-      {
-        "feature": "temp_high_f_roll7_mean",
-        "importance": 0.007192419376224279
+        "importance": 0.00742993364110589
       }
     ],
     "h5": [
       {
         "feature": "alpha_days_from_peak",
-        "importance": 0.12842510640621185
+        "importance": 0.15031872689723969
       },
       {
         "feature": "temp_high_f_roll30_min",
-        "importance": 0.09649137407541275
+        "importance": 0.09216034412384033
       },
       {
         "feature": "temp_high_f_roll14_min",
-        "importance": 0.08915413916110992
-      },
-      {
-        "feature": "temp_mean_f",
-        "importance": 0.032914917916059494
+        "importance": 0.07223100960254669
       },
       {
         "feature": "temp_high_f_roll3_min",
-        "importance": 0.028510699048638344
+        "importance": 0.043138302862644196
       },
       {
-        "feature": "regime_REGIME_1_lag1",
-        "importance": 0.02465388923883438
+        "feature": "temp_mean_f",
+        "importance": 0.033491045236587524
       },
       {
-        "feature": "month_cos",
-        "importance": 0.022857338190078735
-      },
-      {
-        "feature": "season",
-        "importance": 0.013319946825504303
-      },
-      {
-        "feature": "prob_regime_1_lag1",
-        "importance": 0.011741064488887787
+        "feature": "regime_REGIME_0_lag1",
+        "importance": 0.022041013464331627
       },
       {
         "feature": "dew_point_mean_f_lag2",
-        "importance": 0.010881910100579262
+        "importance": 0.016256075352430344
       },
       {
         "feature": "temp_high_f",
-        "importance": 0.01071501336991787
+        "importance": 0.01242236141115427
       },
       {
-        "feature": "temp_high_f_roll3_max",
-        "importance": 0.010196356102824211
-      },
-      {
-        "feature": "doy_cos",
-        "importance": 0.010147306136786938
-      },
-      {
-        "feature": "dew_point_mean_f_lag3",
-        "importance": 0.010009725578129292
-      },
-      {
-        "feature": "alpha_nino34_anom",
-        "importance": 0.009653899818658829
-      },
-      {
-        "feature": "temp_high_f_roll30_max",
-        "importance": 0.00916382111608982
+        "feature": "season",
+        "importance": 0.012275652028620243
       },
       {
         "feature": "temp_low_f_lag3",
-        "importance": 0.009053172543644905
+        "importance": 0.01142098568379879
       },
       {
-        "feature": "et0_in",
-        "importance": 0.00786665640771389
+        "feature": "prob_regime_0_lag1",
+        "importance": 0.010936802253127098
       },
       {
-        "feature": "temp_high_f_roll30_std",
-        "importance": 0.007839476689696312
+        "feature": "temp_high_f_roll30_max",
+        "importance": 0.010810351930558681
+      },
+      {
+        "feature": "alpha_nino34_anom",
+        "importance": 0.009926480241119862
+      },
+      {
+        "feature": "temp_high_f_roll7_mean",
+        "importance": 0.00967965368181467
+      },
+      {
+        "feature": "dew_point_mean_f_lag3",
+        "importance": 0.009598138742148876
+      },
+      {
+        "feature": "doy_cos",
+        "importance": 0.009345042519271374
       },
       {
         "feature": "temp_high_f_roll14_mean",
-        "importance": 0.007781581487506628
+        "importance": 0.009236711077392101
+      },
+      {
+        "feature": "solar_radiation_mj",
+        "importance": 0.008919124491512775
+      },
+      {
+        "feature": "temp_high_f_roll3_max",
+        "importance": 0.008472087793052197
+      },
+      {
+        "feature": "temp_high_f_roll14_max",
+        "importance": 0.00827443040907383
       }
     ]
   },
