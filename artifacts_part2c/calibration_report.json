@@ -36,70 +36,70 @@
     "purge_days": 5
   },
   "conformal_quantile_eval_f_by_horizon": {
-    "h1": 5.897224426269531,
-    "h3": 6.984893798828125,
-    "h5": 7.0916900634765625
+    "h1": 5.9769287109375,
+    "h3": 6.8489227294921875,
+    "h5": 7.103996276855469
   },
   "conformal_quantile_live_f_by_horizon": {
-    "h1": 5.911933898925781,
-    "h3": 7.601158142089844,
-    "h5": 7.745601654052734
+    "h1": 5.989955902099609,
+    "h3": 7.613853454589844,
+    "h5": 7.84307861328125
   },
   "raw_mc_dropout_calibration_results": {
-    "h1_coverage_90pct": 0.614406779661017,
-    "h1_mean_ci_width_f": 5.981202780190161,
-    "h1_calibration_error": 0.28559322033898304,
+    "h1_coverage_90pct": 0.6186440677966102,
+    "h1_mean_ci_width_f": 5.973645598201428,
+    "h1_calibration_error": 0.28135593220338984,
     "h1_n": 472,
-    "h3_coverage_90pct": 0.3961864406779661,
-    "h3_mean_ci_width_f": 4.827571715338755,
-    "h3_calibration_error": 0.5038135593220339,
+    "h3_coverage_90pct": 0.4067796610169492,
+    "h3_mean_ci_width_f": 4.835994825524799,
+    "h3_calibration_error": 0.49322033898305084,
     "h3_n": 472,
-    "h5_coverage_90pct": 0.4385593220338983,
-    "h5_mean_ci_width_f": 5.300217394101417,
-    "h5_calibration_error": 0.4614406779661017,
+    "h5_coverage_90pct": 0.4406779661016949,
+    "h5_mean_ci_width_f": 5.278520511368574,
+    "h5_calibration_error": 0.4593220338983051,
     "h5_n": 472
   },
   "half_split_calibration_results": {
-    "h1_coverage_90pct": 0.8917748917748918,
-    "h1_mean_ci_width_f": 11.794448852539062,
-    "h1_calibration_error": 0.008225108225108246,
+    "h1_coverage_90pct": 0.8961038961038961,
+    "h1_mean_ci_width_f": 11.953857421875,
+    "h1_calibration_error": 0.003896103896103953,
     "h1_n": 231,
-    "h3_coverage_90pct": 0.8441558441558441,
-    "h3_mean_ci_width_f": 13.96978759765625,
-    "h3_calibration_error": 0.05584415584415592,
+    "h3_coverage_90pct": 0.8311688311688312,
+    "h3_mean_ci_width_f": 13.697845458984375,
+    "h3_calibration_error": 0.0688311688311688,
     "h3_n": 231,
     "h5_coverage_90pct": 0.8484848484848485,
-    "h5_mean_ci_width_f": 14.183380126953125,
+    "h5_mean_ci_width_f": 14.207992553710938,
     "h5_calibration_error": 0.051515151515151514,
     "h5_n": 231
   },
   "half_split_validation_pass": false,
   "calibration_results": {
-    "h1_coverage_90pct": 0.8917748917748918,
-    "h1_mean_ci_width_f": 11.823867797851562,
-    "h1_calibration_error": 0.008225108225108246,
+    "h1_coverage_90pct": 0.9004329004329005,
+    "h1_mean_ci_width_f": 11.979911804199219,
+    "h1_calibration_error": 0.00043290043290045155,
     "h1_n": 231,
     "h3_coverage_90pct": 0.8701298701298701,
-    "h3_mean_ci_width_f": 15.202316284179688,
+    "h3_mean_ci_width_f": 15.227706909179688,
     "h3_calibration_error": 0.029870129870129936,
     "h3_n": 231,
     "h5_coverage_90pct": 0.8701298701298701,
-    "h5_mean_ci_width_f": 15.491203308105469,
+    "h5_mean_ci_width_f": 15.6861572265625,
     "h5_calibration_error": 0.029870129870129936,
     "h5_n": 231
   },
   "test_coverage_results": {
-    "h1_coverage_90pct": 0.8637316561844863,
-    "h1_mean_ci_width_f": 11.823867797851562,
-    "h1_calibration_error": 0.03626834381551369,
+    "h1_coverage_90pct": 0.8763102725366876,
+    "h1_mean_ci_width_f": 11.979911804199219,
+    "h1_calibration_error": 0.023689727463312438,
     "h1_n": 477,
-    "h3_coverage_90pct": 0.8343815513626834,
-    "h3_mean_ci_width_f": 15.202316284179688,
-    "h3_calibration_error": 0.06561844863731658,
+    "h3_coverage_90pct": 0.8301886792452831,
+    "h3_mean_ci_width_f": 15.227706909179688,
+    "h3_calibration_error": 0.06981132075471697,
     "h3_n": 477,
-    "h5_coverage_90pct": 0.80083857442348,
-    "h5_mean_ci_width_f": 15.491203308105469,
-    "h5_calibration_error": 0.09916142557651997,
+    "h5_coverage_90pct": 0.8092243186582809,
+    "h5_mean_ci_width_f": 15.6861572265625,
+    "h5_calibration_error": 0.0907756813417191,
     "h5_n": 477
   },
   "validation_calibration_pass": true,
@@ -117,7 +117,7 @@
   "horizon_display_flags": {
     "1": {
       "displayable": true,
-      "anchor_delta_f": 0.113,
+      "anchor_delta_f": 2.078,
       "suppressed": false,
       "suppression_reason": null,
       "live_coverage": {
@@ -131,7 +131,7 @@
     },
     "3": {
       "displayable": false,
-      "anchor_delta_f": 3.674,
+      "anchor_delta_f": 5.861,
       "suppressed": true,
       "suppression_reason": "recent_live_undercoverage",
       "live_coverage": {
@@ -145,7 +145,7 @@
     },
     "5": {
       "displayable": false,
-      "anchor_delta_f": 2.715,
+      "anchor_delta_f": 2.735,
       "suppressed": true,
       "suppression_reason": "recent_live_undercoverage",
       "live_coverage": {
