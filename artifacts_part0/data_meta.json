@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1.0-pacific-complete-day",
-  "fetched_at": "2026-12-22T20:29:59.352578",
-  "historical_rows": 3277,
+  "fetched_at": "2026-12-23T20:06:10.754046",
+  "historical_rows": 3278,
   "historical_start": "2018-01-01",
-  "historical_end": "2026-12-21",
+  "historical_end": "2026-12-22",
   "historical_columns": [
     "temp_high_f",
     "temp_low_f",
