@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -21,6 +22,7 @@ import yaml
 import build_dashboard as dashboard
 import part2b_xgb_ensemble as ensemble
 import part9_live_attribution as attribution
+import run_daily_forecast as runner
 from forecast_protocol import TRAINING_PROTOCOL_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -211,7 +213,114 @@ class DashboardSnapshotTests(unittest.TestCase):
         subprocess.run([node, "--check"], input=script, text=True, capture_output=True, check=True)
 
 
+class ProductionCompletionTests(unittest.TestCase):
+    def setUp(self):
+        self.stack = contextlib.ExitStack()
+        self.addCleanup(self.stack.close)
+        self.root = Path(self.stack.enter_context(tempfile.TemporaryDirectory()))
+        self.primary = self.root / "artifacts_part2/prediction_log.csv"
+        self.mirror = self.root / "artifacts_part3/prediction_log.csv"
+        self.report = self.mirror.with_name("governance_report.json")
+        self.primary.parent.mkdir()
+        self.mirror.parent.mkdir()
+        self.frame = ledger(legacy=0, current=1)
+        self.frame["forecast_finalized_at"] = "2025-01-03T06:00:00Z"  # Jan 2, 10 p.m. Pacific.
+        self.day = self.frame.at[0, "decision_date"]
+        self.stack.enter_context(patch.object(runner, "pacific_today_timestamp", return_value=self.day))
+        self.stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+        self.save(self.frame)
+        self.report.write_text(json.dumps({
+            "decision_date": self.day.date().isoformat(), "publish_mode": "CAUTION",
+            "forecast_source": "persistence",
+        }))
+
+    def save(self, frame):
+        for path in (self.primary, self.mirror):
+            frame.to_csv(path, index=False)
+
+    def test_only_verified_same_day_publication_uses_attribution_only(self):
+        before = self.primary.read_bytes()
+        summary = self.root / "summary.md"
+        with (
+            patch.object(runner, "PROJECT_DIR", self.root), patch.object(runner, "audit_files", return_value=([], [])),
+            patch.object(runner, "run_part", return_value=0) as run,
+            patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}),
+            patch.object(sys, "argv", ["runner", "--retrain"]),
+        ):
+            self.assertEqual(runner.main(), 0)
+        run.assert_called_once_with("PART9")
+        self.assertIn("already issued", summary.read_text())
+        self.assertEqual(before, self.mirror.read_bytes())
+
+    def test_invalid_or_partial_current_forecast_cannot_skip(self):
+        for field, bad in (
+            ("forecast_finalized_at", "garbage"), ("forecast_finalized_at", "2025-01-01T12:00:00Z"),
+            ("forecast_finalized_at", None), ("forecast_source", "other"), ("feature_date", "2024-12-31"),
+            ("forecast_h3", np.inf), ("target_date_h5", "2025-01-09"), ("publish_mode", "HOLD"),
+            ("decision_date", "2025-01-01"),
+        ):
+            with self.subTest(field=field, value=bad):
+                self.save(self.frame.assign(**{field: bad}))
+                with self.assertRaises(ValueError):
+                    runner.published_forecast_exists(self.root)
+        self.save(pd.concat([self.frame, self.frame], ignore_index=True))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            runner.published_forecast_exists(self.root)
+        self.save(self.frame)
+        self.mirror.unlink()
+        with self.assertRaisesRegex(ValueError, "governed ledger"):
+            runner.published_forecast_exists(self.root)
+        self.save(self.frame)
+        self.primary.unlink()
+        with self.assertRaisesRegex(ValueError, "canonical prediction log"):
+            runner.published_forecast_exists(self.root)
+
+    def test_conflicting_archives_stop_both_writers_before_either_copy_changes(self):
+        self.frame.assign(forecast_h1=99.).to_csv(self.mirror, index=False)
+        before = [p.read_bytes() for p in (self.primary, self.mirror)]
+        with self.assertRaisesRegex(ValueError, "logs disagree"):
+            runner.published_forecast_exists(self.root)
+        with (patch.object(attribution, "PART2_DIR", self.primary.parent),
+              patch.object(attribution, "PART3_DIR", self.mirror.parent),
+              self.assertRaisesRegex(ValueError, "logs disagree")):
+            attribution.main()
+        self.assertEqual(before, [p.read_bytes() for p in (self.primary, self.mirror)])
+
+    def test_new_day_requires_a_verified_output_even_if_all_stages_return_zero(self):
+        with (
+            patch.object(runner, "pacific_today_timestamp", return_value=self.day + pd.Timedelta(days=1)),
+            patch.object(runner, "PROJECT_DIR", self.root), patch.object(runner, "audit_files", return_value=([], [])),
+            patch.object(sys, "argv", ["runner"]), patch.object(runner, "run_part", return_value=0),
+            self.assertRaisesRegex(RuntimeError, "without a verified forecast"),
+        ):
+            runner.main()
+
+
 class WorkflowPublicationTests(unittest.TestCase):
+    def test_seasonal_schedules_select_one_run_and_explain_the_skipped_trigger(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/daily-production.yml").read_text())
+        gate = next(s["run"] for s in workflow["jobs"]["forecast"]["steps"] if s.get("id") == "gate")
+        source = gate.split("python - <<'PYEOF'\n", 1)[1].split("\nPYEOF")[0]
+        summer, winter = "35 13 * * *", "35 14 * * *"
+        for timestamp, active in (("2026-07-10T20:00:00+00:00", summer), ("2026-12-23T20:00:00+00:00", winter)):
+            moment = datetime.fromisoformat(timestamp)
+            for trigger in (summer, winter):
+                with self.subTest(timestamp=timestamp, trigger=trigger), tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    event, output, summary = (root / name for name in ("event", "output", "summary"))
+                    event.write_text(json.dumps({"schedule": trigger}))
+                    env = {"GITHUB_EVENT_NAME": "schedule", "GITHUB_EVENT_PATH": str(event),
+                           "GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)}
+                    with patch.dict(os.environ, env), patch("datetime.datetime") as clock:
+                        clock.now.side_effect = moment.astimezone
+                        exec(compile(source, "<actual workflow gate>", "exec"), {})
+                    if trigger == active:
+                        self.assertEqual(output.read_text().strip(), "run=true")
+                    else:
+                        self.assertEqual(output.read_text().strip(), "run=false")
+                        self.assertIn(active, summary.read_text())
+                        self.assertIn("No forecasting stages ran", summary.read_text())
+
     def test_runtime_bootstrap_is_isolated_from_runner_packages(self):
         bootstrap = None
         for name in ("ci.yml", "daily-production.yml", "daily-backfill.yml", "pages.yml"):

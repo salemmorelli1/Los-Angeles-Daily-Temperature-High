@@ -36,7 +36,7 @@ import pandas as pd
 import requests
 
 from forecast_protocol import NWS_BENCHMARK_METHOD, PACIFIC_TZ, aware_utc, pacific_today, snapshot_nws_high
-from weather_http import get_weather
+from weather_http import get_weather, transient_weather_error
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -277,7 +277,18 @@ def fetch_openmeteo_forecast(lat: float = LAT, lon: float = LON) -> pd.DataFrame
         "timezone": "America/Los_Angeles",
     }
 
-    resp = _get(OM_FORECAST_URL, params=params)
+    # This supplementary outlook is archived for reference. The forecast
+    # models use observed history, whose retrieval remains mandatory.
+    try:
+        resp = _get(OM_FORECAST_URL, params=params)
+    except requests.RequestException as error:
+        if not transient_weather_error(error):
+            raise
+        reason = f"HTTP {error.response.status_code}" if error.response is not None else type(error).__name__
+        print(f"[Part 0] Supplementary Open-Meteo outlook unavailable ({reason}).")
+        unavailable = pd.DataFrame()
+        unavailable.attrs["unavailable_reason"] = reason
+        return unavailable
     payload = resp.json()
 
     daily = payload.get("daily", {})
@@ -618,8 +629,10 @@ def save_artifacts(
         json.dump(nws_forecast, f, indent=2, default=str)
     print("[Part 0] Saved nws_official_forecast.json")
 
-    if not df_om_forecast.empty:
-        fc_path = ARTIFACTS_DIR / "openmeteo_forecast.parquet"
+    fc_path = ARTIFACTS_DIR / "openmeteo_forecast.parquet"
+    if df_om_forecast.empty:
+        fc_path.unlink(missing_ok=True)
+    else:
         df_om_forecast.to_parquet(fc_path, index=False)
         print("[Part 0] Saved openmeteo_forecast.parquet")
 
@@ -635,6 +648,8 @@ def save_artifacts(
         "obs_rows": len(df_obs),
         "nws_forecast_days": len(nws_forecast.get("daily_high_f", {})),
         "om_forecast_days": len(df_om_forecast),
+        "om_forecast_status": "unavailable" if df_om_forecast.empty else "available",
+        "om_forecast_unavailable_reason": df_om_forecast.attrs.get("unavailable_reason"),
         "lat": LAT,
         "lon": LON,
         "station": NWS_STATION,

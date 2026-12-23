@@ -25,13 +25,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from forecast_protocol import forecast_is_published, pacific_today_timestamp, training_lineage_errors
+from forecast_protocol import PACIFIC_TZ, aware_utc, pacific_today_timestamp, prediction_log_path, training_lineage_errors
 
 # ---------------------------------------------------------------------------
 # Environment
@@ -164,18 +165,61 @@ def _feature_cols_changed(project_dir: Path) -> Tuple[bool, str]:
 
 
 def published_forecast_exists(project_dir: Path) -> bool:
-    """A same-day rerun must not amend the first published forecast."""
+    """Verify a same-day issuance before skipping computation or reporting success."""
     import pandas as pd
 
-    path = project_dir / "artifacts_part2/prediction_log.csv"
-    if not path.exists():
-        return False
-    log = pd.read_csv(path)
-    if "decision_date" not in log:
-        return False
     today = pacific_today_timestamp()
-    rows = log.loc[pd.to_datetime(log["decision_date"], errors="coerce").dt.normalize() == today]
-    return any(forecast_is_published(row) for _, row in rows.iterrows())
+    canonical = project_dir / "artifacts_part2/prediction_log.csv"
+    governed = project_dir / "artifacts_part3/prediction_log.csv"
+    path = prediction_log_path(canonical, governed)
+    report_path = governed.parent / "governance_report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+    published_modes = {"NORMAL", "CAUTION"}
+    report_published = (report.get("decision_date") == today.date().isoformat()
+                        and report.get("publish_mode") in published_modes)
+    if path is None:
+        if report_published:
+            raise ValueError("Governance reports a published decision but the prediction logs are missing")
+        return False
+    if path != canonical:
+        raise ValueError("Missing canonical prediction log; cannot safely extend the governed history")
+    log = pd.read_csv(path, float_precision="round_trip")
+    dates = pd.to_datetime(log["decision_date"], errors="raise", format="mixed").dt.normalize()
+    rows = log.loc[dates.eq(today)]
+    if dates.isna().any() or dates.gt(today).any() or len(rows) > 1:
+        raise ValueError("Invalid, future or duplicate decision date in the prediction log")
+    if rows.empty or rows.iloc[0].get("publish_mode") not in published_modes:
+        if report_published:
+            raise ValueError("Governance reports a published decision missing from the prediction log")
+        return False
+
+    row = rows.iloc[0]
+    if (not governed.is_file() or not report_published or report["publish_mode"] != row["publish_mode"]
+            or not report.get("forecast_source") or report["forecast_source"] != row.get("forecast_source")):
+        raise ValueError("Published forecast lacks matching governed ledger and governance report")
+    finalized = row.get("forecast_finalized_at")
+    if pd.isna(finalized) or finalized == "":
+        finalized = row.get("governance_run_at")
+    issued = aware_utc(finalized)
+    if pd.isna(issued) or issued.tz_convert(PACIFIC_TZ).date() != today.date():
+        raise ValueError("Published forecast lacks a valid issue time on its Pacific decision date")
+    feature = pd.to_datetime(row.get("feature_date"), errors="coerce")
+    if feature != today - pd.Timedelta(days=1):
+        raise ValueError("Published forecast feature date is not the preceding Pacific day")
+    for h in (1, 3, 5):
+        target = pd.to_datetime(row.get(f"target_date_h{h}"), errors="coerce")
+        value = pd.to_numeric(row.get(f"forecast_h{h}"), errors="coerce")
+        if target != feature + pd.Timedelta(days=h) or not math.isfinite(value):
+            raise ValueError(f"Published forecast has an invalid H={h} target date or temperature")
+    return True
+
+
+def summarize_run(message: str) -> None:
+    print(f"[Runner] {message}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as stream:
+            stream.write(f"### Daily LA Temperature Forecast\n\n{message}\n")
 
 
 # ---------------------------------------------------------------------------
@@ -191,7 +235,8 @@ def main() -> int:
 
     print("[Runner] LA Temperature Forecast — Daily Runner")
     print(f"[Runner] Project root: {PROJECT_DIR}")
-    print(f"[Runner] Date: {__import__('datetime').date.today()}")
+    decision_day = pacific_today_timestamp().date()
+    print(f"[Runner] Los Angeles decision date: {decision_day}")
 
     # File audit
     print("\n=== FILE AUDIT ===")
@@ -206,7 +251,10 @@ def main() -> int:
 
     if published_forecast_exists(PROJECT_DIR):
         print("[Runner] Today's published forecast is preserved. Refreshing realized outcomes only.")
-        return run_part("PART9")
+        result = run_part("PART9")
+        if result == 0:
+            summarize_run(f"The {decision_day} forecast was already issued. Refreshed realized outcomes only.")
+        return result
 
     # Decide whether Part 2 should train or load an existing model.
     model_meta_path = PROJECT_DIR / "artifacts_part2" / "part2_meta.json"
@@ -299,6 +347,10 @@ def main() -> int:
             print(f"\n[Runner] ❌ {label} failed with exit code {rc}. Halting pipeline.")
             return rc
 
+    if pacific_today_timestamp().date() != decision_day or not published_forecast_exists(PROJECT_DIR):
+        raise RuntimeError(f"Pipeline finished without a verified forecast for its Los Angeles decision date {decision_day}")
+    model_action = "trained" if needs_retrain else "used the saved checkpoint for prediction"
+    summarize_run(f"Verified a new forecast for {decision_day}. Part 2 {model_action}.")
     print("\n" + "="*60)
     print("✅ Daily forecast pipeline completed successfully.")
     print("="*60)

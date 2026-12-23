@@ -128,6 +128,12 @@ jobs:
 
           if not should_run:
               print("Opposing-DST cron selected — suppressing duplicate run.")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write(
+                      f"### Seasonal schedule skipped\n\nThe `{triggering_schedule}` UTC trigger "
+                      f"is inactive during {now.tzname()}. The daily 6:35 a.m. Pacific forecast "
+                      f"uses `{expected_schedule}` UTC. No forecasting stages ran in this job.\n"
+                  )
           PYEOF
 
       - name: Set up Python

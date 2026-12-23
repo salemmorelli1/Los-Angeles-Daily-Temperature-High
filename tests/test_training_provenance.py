@@ -325,7 +325,7 @@ class PublicationTests(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch.object(runner, "PROJECT_DIR", Path(tmp)),
-            patch.object(runner, "published_forecast_exists", return_value=False),
+            patch.object(runner, "published_forecast_exists", side_effect=[False, True]),
             patch.object(runner, "training_lineage_errors", return_value=[]),
             patch.object(runner, "audit_files", return_value=([], [])),
             patch.object(runner, "run_part", return_value=0) as run,
@@ -372,7 +372,7 @@ class PublicationTests(unittest.TestCase):
             )
             with (
                 patch.object(runner, "PROJECT_DIR", root),
-                patch.object(runner, "published_forecast_exists", return_value=False),
+                patch.object(runner, "published_forecast_exists", side_effect=[False, True]),
                 patch.object(runner, "training_lineage_errors", return_value=[]),
                 patch.object(
                     runner, "_feature_cols_changed", return_value=(True, "changed")

@@ -136,6 +136,59 @@ class WeatherHTTPTests(unittest.TestCase):
             save.assert_not_called()
             self.assertEqual(before, {p.name: p.read_bytes() for p in root.iterdir()})
 
+    def test_optional_outlook_rate_limit_preserves_observations_and_clears_old_outlook(self):
+        # Replay the December 13 production failure. Only the outlook endpoint
+        # is limited; the historical daily high and NWS benchmark are usable.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            day = pd.Timestamp("2026-12-13")
+            observations = pd.DataFrame({"date": [day - pd.Timedelta(days=1)], "temp_high_f": [66.5]})
+            observations.to_parquet(root / "historical_daily.parquet", index=False)
+            pd.DataFrame({"temp_high_f": [80.0]}).to_parquet(root / "openmeteo_forecast.parquet")
+            nws = {"daily_high_f": {"2026-12-13": 67.0}}
+            grid = {"expected": {"office": "LOX", "grid_x": 148, "grid_y": 41}}
+            limited = response(429, "3600")
+            with (
+                patch.object(data, "ARTIFACTS_DIR", root),
+                patch.object(data, "pacific_today", return_value=day.date()),
+                patch.object(data, "fetch_klax_observations", return_value=pd.DataFrame()),
+                patch.object(data, "verify_nws_grid_point", return_value=grid),
+                patch.object(data, "fetch_nws_official_forecast", return_value=nws),
+                patch.object(http.requests, "get", return_value=limited) as get,
+                patch.object(http.time, "sleep") as sleep,
+            ):
+                self.assertEqual(data.main(), 0)
+                self.assertTrue(data.load_om_forecast().empty)
+                self.assertEqual(data.load_nws_forecast(), nws)
+                pd.testing.assert_frame_equal(data.load_historical(), observations)
+            get.assert_called_once()
+            self.assertEqual(get.call_args.args[0], data.OM_FORECAST_URL)
+            sleep.assert_not_called()
+            metadata = json.loads((root / "data_meta.json").read_text())
+            self.assertEqual(metadata["om_forecast_days"], 0)
+            self.assertEqual(metadata["om_forecast_status"], "unavailable")
+            self.assertEqual(metadata["om_forecast_unavailable_reason"], "HTTP 429")
+
+    def test_outlook_still_reports_configuration_tls_and_payload_errors(self):
+        for failure in (response(400), requests.exceptions.SSLError("invalid certificate"), response(200)):
+            with self.subTest(failure=failure):
+                args = {"side_effect": failure} if isinstance(failure, Exception) else {"return_value": failure}
+                with patch.object(http.requests, "get", **args), self.assertRaises((requests.RequestException, KeyError)):
+                    data.fetch_openmeteo_forecast()
+
+    def test_successful_outlook_is_saved_after_optional_outage(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(data, "ARTIFACTS_DIR", Path(directory)):
+            day = pd.to_datetime(["2026-12-13"])
+            history = pd.DataFrame({"date": day - pd.Timedelta(days=1), "temp_high_f": [66.]})
+            good = response(200)
+            good._content = b'{"daily":{"time":["2026-12-13"],"temperature_2m_max":[68.0]}}'
+            with patch.object(http.requests, "get", return_value=good):
+                outlook = data.fetch_openmeteo_forecast()
+            data.save_artifacts(history, pd.DataFrame(), {}, outlook)
+            self.assertEqual(data.load_om_forecast()["temp_high_f"].tolist(), [68.])
+            meta = json.loads((Path(directory) / "data_meta.json").read_text())
+            self.assertEqual((meta["om_forecast_days"], meta["om_forecast_status"]), (1, "available"))
+
 
 _parse_retry_after = http.retry_after_seconds
 
