@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0-calendar-targets-purged",
-  "built_at": "2026-12-23T20:06:13.000705",
-  "n_rows": 3278,
+  "built_at": "2026-12-24T20:09:29.737725",
+  "n_rows": 3279,
   "feature_cols": [
     "temp_high_f",
     "temp_low_f",
@@ -147,7 +147,7 @@
   "target_variable": "temp_high_f",
   "date_range": {
     "start": "2018-01-01",
-    "end": "2026-12-22"
+    "end": "2026-12-23"
   },
   "splits": {
     "train_start": "2018-01-01",
@@ -157,18 +157,18 @@
     "val_end": "2025-08-13",
     "val_effective_end": "2025-08-08",
     "test_start": "2025-08-14",
-    "test_end": "2026-12-17",
+    "test_end": "2026-12-18",
     "purge_days": 5,
     "n_train": 2291,
     "n_train_after_purge": 2286,
     "n_val": 491,
     "n_val_after_purge": 486,
-    "n_test": 491,
-    "n_labeled": 3273,
-    "n_feature_rows": 3278,
-    "live_feature_end": "2026-12-22"
+    "n_test": 492,
+    "n_labeled": 3274,
+    "n_feature_rows": 3279,
+    "live_feature_end": "2026-12-23"
   },
   "alpha_features_merged": true,
-  "alpha_merge_date": "2026-12-23T20:06:14.635054",
+  "alpha_merge_date": "2026-12-24T20:09:31.622603",
   "post_alpha_n_features": 130
 }

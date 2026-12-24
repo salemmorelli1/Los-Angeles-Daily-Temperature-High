@@ -36,70 +36,70 @@
     "purge_days": 5
   },
   "conformal_quantile_eval_f_by_horizon": {
-    "h1": 5.2873687744140625,
-    "h3": 7.103157043457031,
-    "h5": 7.677391052246094
+    "h1": 5.1651763916015625,
+    "h3": 6.993007659912109,
+    "h5": 7.698631286621094
   },
   "conformal_quantile_live_f_by_horizon": {
-    "h1": 5.7949371337890625,
-    "h3": 7.6262664794921875,
-    "h5": 8.29874038696289
+    "h1": 5.836483001708984,
+    "h3": 7.6132965087890625,
+    "h5": 8.306358337402344
   },
   "raw_mc_dropout_calibration_results": {
-    "h1_coverage_90pct": 0.6680761099365751,
-    "h1_mean_ci_width_f": 6.0189970149550325,
-    "h1_calibration_error": 0.23192389006342495,
+    "h1_coverage_90pct": 0.6701902748414377,
+    "h1_mean_ci_width_f": 6.045790738837663,
+    "h1_calibration_error": 0.22980972515856235,
     "h1_n": 473,
-    "h3_coverage_90pct": 0.42917547568710357,
-    "h3_mean_ci_width_f": 4.747964330757899,
-    "h3_calibration_error": 0.47082452431289645,
+    "h3_coverage_90pct": 0.44608879492600423,
+    "h3_mean_ci_width_f": 4.775991863226538,
+    "h3_calibration_error": 0.4539112050739958,
     "h3_n": 473,
-    "h5_coverage_90pct": 0.46511627906976744,
-    "h5_mean_ci_width_f": 5.1972644072002385,
-    "h5_calibration_error": 0.4348837209302326,
+    "h5_coverage_90pct": 0.4630021141649049,
+    "h5_mean_ci_width_f": 5.215340854249595,
+    "h5_calibration_error": 0.43699788583509513,
     "h5_n": 473
   },
   "half_split_calibration_results": {
-    "h1_coverage_90pct": 0.8491379310344828,
-    "h1_mean_ci_width_f": 10.574737548828125,
-    "h1_calibration_error": 0.05086206896551726,
+    "h1_coverage_90pct": 0.853448275862069,
+    "h1_mean_ci_width_f": 10.330352783203125,
+    "h1_calibration_error": 0.04655172413793107,
     "h1_n": 232,
-    "h3_coverage_90pct": 0.8663793103448276,
-    "h3_mean_ci_width_f": 14.206314086914062,
-    "h3_calibration_error": 0.0336206896551724,
+    "h3_coverage_90pct": 0.8706896551724138,
+    "h3_mean_ci_width_f": 13.986015319824219,
+    "h3_calibration_error": 0.02931034482758621,
     "h3_n": 232,
     "h5_coverage_90pct": 0.8577586206896551,
-    "h5_mean_ci_width_f": 15.354782104492188,
+    "h5_mean_ci_width_f": 15.397262573242188,
     "h5_calibration_error": 0.042241379310344884,
     "h5_n": 232
   },
-  "half_split_validation_pass": false,
+  "half_split_validation_pass": true,
   "calibration_results": {
     "h1_coverage_90pct": 0.8922413793103449,
-    "h1_mean_ci_width_f": 11.589874267578125,
+    "h1_mean_ci_width_f": 11.672966003417969,
     "h1_calibration_error": 0.00775862068965516,
     "h1_n": 232,
     "h3_coverage_90pct": 0.875,
-    "h3_mean_ci_width_f": 15.252532958984375,
+    "h3_mean_ci_width_f": 15.226593017578125,
     "h3_calibration_error": 0.025000000000000022,
     "h3_n": 232,
     "h5_coverage_90pct": 0.8793103448275862,
-    "h5_mean_ci_width_f": 16.59748077392578,
+    "h5_mean_ci_width_f": 16.612716674804688,
     "h5_calibration_error": 0.020689655172413834,
     "h5_n": 232
   },
   "test_coverage_results": {
-    "h1_coverage_90pct": 0.8117154811715481,
-    "h1_mean_ci_width_f": 11.589874267578125,
-    "h1_calibration_error": 0.0882845188284519,
+    "h1_coverage_90pct": 0.8096234309623431,
+    "h1_mean_ci_width_f": 11.672966003417969,
+    "h1_calibration_error": 0.0903765690376569,
     "h1_n": 478,
-    "h3_coverage_90pct": 0.8347280334728033,
-    "h3_mean_ci_width_f": 15.252532958984375,
-    "h3_calibration_error": 0.06527196652719669,
+    "h3_coverage_90pct": 0.8326359832635983,
+    "h3_mean_ci_width_f": 15.226593017578125,
+    "h3_calibration_error": 0.06736401673640169,
     "h3_n": 478,
-    "h5_coverage_90pct": 0.8326359832635983,
-    "h5_mean_ci_width_f": 16.59748077392578,
-    "h5_calibration_error": 0.06736401673640169,
+    "h5_coverage_90pct": 0.8242677824267782,
+    "h5_mean_ci_width_f": 16.612716674804688,
+    "h5_calibration_error": 0.0757322175732218,
     "h5_n": 478
   },
   "validation_calibration_pass": true,
@@ -117,7 +117,7 @@
   "horizon_display_flags": {
     "1": {
       "displayable": true,
-      "anchor_delta_f": 2.017,
+      "anchor_delta_f": 2.064,
       "suppressed": false,
       "suppression_reason": null,
       "live_coverage": {
@@ -131,7 +131,7 @@
     },
     "3": {
       "displayable": false,
-      "anchor_delta_f": 3.534,
+      "anchor_delta_f": 3.026,
       "suppressed": true,
       "suppression_reason": "recent_live_undercoverage",
       "live_coverage": {
@@ -145,7 +145,7 @@
     },
     "5": {
       "displayable": false,
-      "anchor_delta_f": 0.551,
+      "anchor_delta_f": 0.677,
       "suppressed": true,
       "suppression_reason": "recent_live_undercoverage",
       "live_coverage": {

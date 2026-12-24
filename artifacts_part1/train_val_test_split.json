@@ -6,14 +6,14 @@
   "val_end": "2025-08-13",
   "val_effective_end": "2025-08-08",
   "test_start": "2025-08-14",
-  "test_end": "2026-12-17",
+  "test_end": "2026-12-18",
   "purge_days": 5,
   "n_train": 2291,
   "n_train_after_purge": 2286,
   "n_val": 491,
   "n_val_after_purge": 486,
-  "n_test": 491,
-  "n_labeled": 3273,
-  "n_feature_rows": 3278,
-  "live_feature_end": "2026-12-22"
+  "n_test": 492,
+  "n_labeled": 3274,
+  "n_feature_rows": 3279,
+  "live_feature_end": "2026-12-23"
 }
