@@ -69,6 +69,15 @@ def file_sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def prediction_log_path(canonical: Path, governed: Path) -> Path | None:
+    """Select an existing ledger without silently overwriting a conflicting copy."""
+    if canonical.is_file():
+        if governed.is_file() and file_sha256(canonical) != file_sha256(governed):
+            raise ValueError("Canonical and governed prediction logs disagree")
+        return canonical
+    return governed if governed.is_file() else None
+
+
 def training_lineage_errors(root: Path) -> list[str]:
     """Validate the checkpoint, preprocessing bundle and saved fit boundary."""
     try:

@@ -49,7 +49,7 @@ import pandas as pd
 
 from forecast_protocol import (
     MIN_PAIRED_SKILL_SAMPLES, NWS_BENCHMARK_METHOD, TRAINING_PROTOCOL_VERSION, issued_nws_highs,
-    moving_block_bootstrap_mean_ci, pacific_today_timestamp, protocol_published_history,
+    moving_block_bootstrap_mean_ci, pacific_today_timestamp, prediction_log_path, protocol_published_history,
 )
 from weather_http import get_weather
 
@@ -89,27 +89,19 @@ PROMOTE_MIN_SAMPLES = MIN_PAIRED_SKILL_SAMPLES  # sample floor, not automatic ap
 # Data loading
 # ---------------------------------------------------------------------------
 def load_prediction_log() -> Optional[pd.DataFrame]:
-    for p in [PART2_DIR / "prediction_log.csv", PART3_DIR / "prediction_log.csv"]:
-        if p.exists():
-            df = pd.read_csv(p)
-            if not df.empty:
-                df["decision_date"] = pd.to_datetime(
-                    df["decision_date"], errors="coerce"
-                ).dt.normalize()
-                if "feature_date" in df.columns:
-                    df["feature_date"] = pd.to_datetime(
-                        df["feature_date"], errors="coerce"
-                    ).dt.normalize()
-                else:
-                    df["feature_date"] = df["decision_date"]
-                for h in HORIZONS:
-                    col = f"target_date_h{h}"
-                    if col in df.columns:
-                        df[col] = pd.to_datetime(df[col], errors="coerce").dt.normalize()
-                return df.sort_values(
-                    ["feature_date", "decision_date"]
-                ).reset_index(drop=True)
-    return None
+    path = prediction_log_path(PART2_DIR / "prediction_log.csv", PART3_DIR / "prediction_log.csv")
+    if path is None:
+        return None
+    df = pd.read_csv(path, float_precision="round_trip")
+    if df.empty:
+        return None
+    df["decision_date"] = pd.to_datetime(df["decision_date"], errors="coerce").dt.normalize()
+    df["feature_date"] = pd.to_datetime(df.get("feature_date", df["decision_date"]), errors="coerce").dt.normalize()
+    for h in HORIZONS:
+        col = f"target_date_h{h}"
+        if col in df.columns:
+            df[col] = pd.to_datetime(df[col], errors="coerce").dt.normalize()
+    return df.sort_values(["feature_date", "decision_date"]).reset_index(drop=True)
 
 
 def load_historical() -> pd.DataFrame:
