@@ -1,14 +1,14 @@
 {
   "schema_version": "1.2.0-fail-closed-hold",
-  "run_at": "2026-12-25T20:02:18.779060",
-  "decision_date": "2026-12-25",
+  "run_at": "2026-12-26T19:02:51.665604",
+  "decision_date": "2026-12-26",
   "publish_mode": "CAUTION",
   "forecast_source": "persistence+blend",
   "bnn_available": true,
   "bnn_calibrated": false,
   "bnn_interval_status": "CONFORMAL_CALIBRATED",
   "bnn_intervals_displayable": false,
-  "checks_passed": 9,
+  "checks_passed": 10,
   "checks_total": 11,
   "checks": [
     {
@@ -17,9 +17,9 @@
       "level": "CRITICAL",
       "message": "OK",
       "details": {
-        "fetched_at": "2026-12-25 20:01:57.082893+00:00",
+        "fetched_at": "2026-12-26 19:02:24.360460+00:00",
         "age_hours": 0.0,
-        "historical_end": "2026-12-24",
+        "historical_end": "2026-12-25",
         "staleness_days": 1
       }
     },
@@ -30,7 +30,7 @@
       "message": "OK",
       "details": {
         "trained_at": "2026-12-23 20:06:33.116511+00:00",
-        "age_days": 1
+        "age_days": 2
       }
     },
     {
@@ -60,9 +60,9 @@
       "level": "CRITICAL",
       "message": "OK",
       "details": {
-        "decision_date": "2026-12-25",
-        "feature_date": "2026-12-24",
-        "issued_at": "2026-12-25 20:02:03.642403+00:00"
+        "decision_date": "2026-12-26",
+        "feature_date": "2026-12-25",
+        "issued_at": "2026-12-26 19:02:31.432918+00:00"
       }
     },
     {
@@ -80,9 +80,9 @@
       "details": {
         "forecast_source": "persistence+blend",
         "forecast_values": {
-          "h1": 63.9,
-          "h3": 63.9,
-          "h5": 62.57
+          "h1": 63.0,
+          "h3": 63.0,
+          "h5": 63.38
         }
       }
     },
@@ -93,9 +93,9 @@
       "message": "OK",
       "details": {
         "forecast_values": {
-          "h1": 63.9,
-          "h3": 63.9,
-          "h5": 62.57
+          "h1": 63.0,
+          "h3": 63.0,
+          "h5": 63.38
         },
         "bounds": {
           "min_f": 32.0,
@@ -109,7 +109,7 @@
       "level": "WARN",
       "message": "OK",
       "details": {
-        "spread_f": 1.3,
+        "spread_f": 0.4,
         "max_spread_f": 35.0
       }
     },
@@ -119,16 +119,16 @@
       "level": "CRITICAL",
       "message": "OK",
       "details": {
-        "last_observed_f": 63.9,
+        "last_observed_f": 63.0,
         "check_deviations_f": {
           "h1": 0.0,
           "h3": 0.0,
-          "h5": 1.3
+          "h5": 0.4
         },
         "canonical_deviations_f": {
           "h1": 0.0,
           "h3": 0.0,
-          "h5": 1.3
+          "h5": 0.4
         },
         "threshold_f": 15.0,
         "forecast_source": "persistence+blend",
@@ -137,31 +137,31 @@
     },
     {
       "name": "NWS_SANITY",
-      "passed": false,
+      "passed": true,
       "level": "WARN",
-      "message": "NWS deviation exceeded strong warning tier: H=3: forecast=63.9\u00b0F NWS=74.0\u00b0F \u0394=10.1\u00b0F",
+      "message": "OK with material NWS notes: H=1: forecast=63.0\u00b0F NWS=69.0\u00b0F \u0394=6.0\u00b0F; H=3: forecast=63.0\u00b0F NWS=70.0\u00b0F \u0394=7.0\u00b0F",
       "details": {
         "nws_available": true,
         "uncompared_horizons": [],
         "comparisons": {
           "h1": {
-            "forecast_f": 63.9,
-            "nws_f": 68.0,
-            "deviation_f": 4.1,
+            "forecast_f": 63.0,
+            "nws_f": 69.0,
+            "deviation_f": 6.0,
             "direction": "cold",
             "tier": "SOFT_NOTE"
           },
           "h3": {
-            "forecast_f": 63.9,
-            "nws_f": 74.0,
-            "deviation_f": 10.1,
+            "forecast_f": 63.0,
+            "nws_f": 70.0,
+            "deviation_f": 7.0,
             "direction": "cold",
-            "tier": "STRONG_WARN"
+            "tier": "SOFT_NOTE"
           },
           "h5": {
-            "forecast_f": 62.6,
-            "nws_f": 65.0,
-            "deviation_f": 2.4,
+            "forecast_f": 63.4,
+            "nws_f": 64.0,
+            "deviation_f": 0.6,
             "direction": "cold",
             "tier": "OK"
           }
@@ -170,7 +170,8 @@
         "strong_warn_deviation_f": 8.0,
         "max_deviation_f": 18.0,
         "soft_notes": [
-          "H=1: forecast=63.9\u00b0F NWS=68.0\u00b0F \u0394=4.1\u00b0F"
+          "H=1: forecast=63.0\u00b0F NWS=69.0\u00b0F \u0394=6.0\u00b0F",
+          "H=3: forecast=63.0\u00b0F NWS=70.0\u00b0F \u0394=7.0\u00b0F"
         ]
       }
     },
@@ -188,14 +189,14 @@
         "intervals_publishable": false,
         "intervals_displayable": false,
         "coverage_by_horizon": {
-          "h1": 0.8138,
-          "h3": 0.8368,
+          "h1": 0.8054,
+          "h3": 0.8347,
           "h5": 0.8305
         },
         "val_diagnostic_coverage_by_horizon": {
-          "h1": 0.8922,
+          "h1": 0.8966,
           "h3": 0.875,
-          "h5": 0.8836
+          "h5": 0.8793
         },
         "min_coverage_threshold": 0.75,
         "min_validation_coverage": 0.85,
