@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2.0-fail-closed-hold",
-  "run_at": "2026-12-27T19:02:10.308325",
-  "decision_date": "2026-12-27",
+  "run_at": "2026-12-28T23:56:00.014355",
+  "decision_date": "2026-12-28",
   "publish_mode": "CAUTION",
   "forecast_source": "persistence+blend",
   "bnn_available": true,
@@ -17,9 +17,9 @@
       "level": "CRITICAL",
       "message": "OK",
       "details": {
-        "fetched_at": "2026-12-27 19:01:50.968956+00:00",
+        "fetched_at": "2026-12-28 23:55:31.963312+00:00",
         "age_hours": 0.0,
-        "historical_end": "2026-12-26",
+        "historical_end": "2026-12-27",
         "staleness_days": 1
       }
     },
@@ -30,7 +30,7 @@
       "message": "OK",
       "details": {
         "trained_at": "2026-12-23 20:06:33.116511+00:00",
-        "age_days": 3
+        "age_days": 5
       }
     },
     {
@@ -60,9 +60,9 @@
       "level": "CRITICAL",
       "message": "OK",
       "details": {
-        "decision_date": "2026-12-27",
-        "feature_date": "2026-12-26",
-        "issued_at": "2026-12-27 19:01:57.216807+00:00"
+        "decision_date": "2026-12-28",
+        "feature_date": "2026-12-27",
+        "issued_at": "2026-12-28 23:55:39.303471+00:00"
       }
     },
     {
@@ -80,9 +80,9 @@
       "details": {
         "forecast_source": "persistence+blend",
         "forecast_values": {
-          "h1": 69.0,
-          "h3": 69.0,
-          "h5": 64.63
+          "h1": 69.8,
+          "h3": 69.8,
+          "h5": 65.02
         }
       }
     },
@@ -93,9 +93,9 @@
       "message": "OK",
       "details": {
         "forecast_values": {
-          "h1": 69.0,
-          "h3": 69.0,
-          "h5": 64.63
+          "h1": 69.8,
+          "h3": 69.8,
+          "h5": 65.02
         },
         "bounds": {
           "min_f": 32.0,
@@ -109,7 +109,7 @@
       "level": "WARN",
       "message": "OK",
       "details": {
-        "spread_f": 4.4,
+        "spread_f": 4.8,
         "max_spread_f": 35.0
       }
     },
@@ -119,16 +119,16 @@
       "level": "CRITICAL",
       "message": "OK",
       "details": {
-        "last_observed_f": 69.0,
+        "last_observed_f": 69.8,
         "check_deviations_f": {
           "h1": 0.0,
           "h3": 0.0,
-          "h5": 4.4
+          "h5": 4.8
         },
         "canonical_deviations_f": {
           "h1": 0.0,
           "h3": 0.0,
-          "h5": 4.4
+          "h5": 4.8
         },
         "threshold_f": 15.0,
         "forecast_source": "persistence+blend",
@@ -139,30 +139,30 @@
       "name": "NWS_SANITY",
       "passed": true,
       "level": "WARN",
-      "message": "OK with material NWS notes: H=3: forecast=69.0\u00b0F NWS=65.0\u00b0F \u0394=4.0\u00b0F",
+      "message": "OK with material NWS notes: H=3: forecast=69.8\u00b0F NWS=64.0\u00b0F \u0394=5.8\u00b0F",
       "details": {
         "nws_available": true,
         "uncompared_horizons": [],
         "comparisons": {
           "h1": {
-            "forecast_f": 69.0,
-            "nws_f": 72.0,
-            "deviation_f": 3.0,
+            "forecast_f": 69.8,
+            "nws_f": 70.0,
+            "deviation_f": 0.2,
             "direction": "cold",
             "tier": "OK"
           },
           "h3": {
-            "forecast_f": 69.0,
-            "nws_f": 65.0,
-            "deviation_f": 4.0,
+            "forecast_f": 69.8,
+            "nws_f": 64.0,
+            "deviation_f": 5.8,
             "direction": "warm",
             "tier": "SOFT_NOTE"
           },
           "h5": {
-            "forecast_f": 64.6,
-            "nws_f": 65.0,
-            "deviation_f": 0.4,
-            "direction": "cold",
+            "forecast_f": 65.0,
+            "nws_f": 63.0,
+            "deviation_f": 2.0,
+            "direction": "warm",
             "tier": "OK"
           }
         },
@@ -170,7 +170,7 @@
         "strong_warn_deviation_f": 8.0,
         "max_deviation_f": 18.0,
         "soft_notes": [
-          "H=3: forecast=69.0\u00b0F NWS=65.0\u00b0F \u0394=4.0\u00b0F"
+          "H=3: forecast=69.8\u00b0F NWS=64.0\u00b0F \u0394=5.8\u00b0F"
         ]
       }
     },
@@ -188,9 +188,9 @@
         "intervals_publishable": false,
         "intervals_displayable": false,
         "coverage_by_horizon": {
-          "h1": 0.8159,
-          "h3": 0.8347,
-          "h5": 0.8326
+          "h1": 0.8117,
+          "h3": 0.841,
+          "h5": 0.8347
         },
         "val_diagnostic_coverage_by_horizon": {
           "h1": 0.8922,
