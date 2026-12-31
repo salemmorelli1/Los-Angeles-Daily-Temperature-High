@@ -1,29 +1,29 @@
 {
   "schema_version": "1.3.0-purged-frozen-regime",
-  "fit_date": "2026-12-23T20:06:11.994060+00:00",
-  "decoded_at": "2026-12-30T20:51:29.172138+00:00",
+  "fit_date": "2026-12-31T21:02:09.977386+00:00",
+  "decoded_at": "2026-12-31T21:02:10.127875+00:00",
   "backend": "hmm",
   "hmm_error": null,
   "n_regimes": 3,
-  "n_rows_fit": 2286,
-  "n_rows_decoded": 3285,
-  "fit_fraction": 0.6958904109589041,
-  "fit_end_date": "2024-04-04",
+  "n_rows_fit": 2291,
+  "n_rows_decoded": 3286,
+  "fit_fraction": 0.6972002434570906,
+  "fit_end_date": "2024-04-09",
   "forecast_train_effective_end": "2024-04-09",
   "imputation_values": {
     "temp_high_f": 68.7,
     "temp_low_f": 55.0,
-    "diurnal_range_f": 12.299999999999997,
+    "diurnal_range_f": 12.300000000000004,
     "humidity_mean_pct": 78.66666666666667,
-    "cloud_cover_mean_pct": 35.35416666666667,
-    "dew_point_mean_f": 52.9875,
-    "pressure_mean_hpa": 1009.5270833333334,
+    "cloud_cover_mean_pct": 35.333333333333336,
+    "dew_point_mean_f": 52.9375,
+    "pressure_mean_hpa": 1009.5291666666667,
     "wind_speed_max_mph": 13.9,
-    "wind_sin": -0.8090169943749473,
+    "wind_sin": -0.8090169943749476,
     "wind_cos": -0.24192189559966779,
     "log_precip": 0.0,
-    "season_sin": 0.062318379354325076,
-    "season_cos": 0.056952196034039754
+    "season_sin": 0.06875540848113941,
+    "season_cos": 0.052658056924614005
   },
   "posterior_method": "causal_forward_filter",
   "feature_cols": [
@@ -66,83 +66,83 @@
   "state_stats": {
     "REGIME_0": {
       "state_index": 0,
-      "count": 636,
-      "pct": 0.19360730593607306,
+      "count": 637,
+      "pct": 0.1938527084601339,
       "means": {
-        "temp_high_f": 62.9481634867346,
-        "temp_low_f": 53.69823519114865,
-        "diurnal_range_f": 9.249928295585967,
-        "humidity_mean_pct": 79.68215807047523,
-        "cloud_cover_mean_pct": 62.91476380789277,
-        "dew_point_mean_f": 51.37205837393082,
-        "pressure_mean_hpa": 1009.1998790993443,
-        "wind_speed_max_mph": 15.491742512892522,
-        "wind_sin": -0.31787767317269155,
-        "wind_cos": -0.2740535696204414,
-        "log_precip": 0.15729338012019903,
-        "season_sin": 0.290796504248103,
-        "season_cos": 0.2527447289569368
+        "temp_high_f": 62.929082736192775,
+        "temp_low_f": 53.681958973827484,
+        "diurnal_range_f": 9.247123762365291,
+        "humidity_mean_pct": 79.66020239982146,
+        "cloud_cover_mean_pct": 62.86908290434837,
+        "dew_point_mean_f": 51.34885127176487,
+        "pressure_mean_hpa": 1009.1988908341343,
+        "wind_speed_max_mph": 15.517637149620882,
+        "wind_sin": -0.31918851255875846,
+        "wind_cos": -0.27350567888452,
+        "log_precip": 0.15746844483898542,
+        "season_sin": 0.2920192399563226,
+        "season_cos": 0.25213004225818475
       }
     },
     "REGIME_1": {
       "state_index": 1,
       "count": 1443,
-      "pct": 0.4392694063926941,
+      "pct": 0.43913572732805845,
       "means": {
-        "temp_high_f": 72.88761955521065,
-        "temp_low_f": 61.62287296782615,
-        "diurnal_range_f": 11.264746587384492,
-        "humidity_mean_pct": 79.44776402620731,
-        "cloud_cover_mean_pct": 34.22465244214206,
-        "dew_point_mean_f": 59.52295119574699,
-        "pressure_mean_hpa": 1007.9159439985148,
-        "wind_speed_max_mph": 15.00792976142708,
-        "wind_sin": -0.8415505153251064,
-        "wind_cos": -0.4616881187662445,
-        "log_precip": 3.22519788653608e-14,
-        "season_sin": -0.18708295476617015,
-        "season_cos": -0.6128691040110145
+        "temp_high_f": 72.89346412787604,
+        "temp_low_f": 61.63167950285403,
+        "diurnal_range_f": 11.261784625022024,
+        "humidity_mean_pct": 79.45267536552537,
+        "cloud_cover_mean_pct": 34.227693159107694,
+        "dew_point_mean_f": 59.531472200928796,
+        "pressure_mean_hpa": 1007.9124683640885,
+        "wind_speed_max_mph": 15.007073327598665,
+        "wind_sin": -0.8414383077781928,
+        "wind_cos": -0.4619675054783088,
+        "log_precip": 3.3008318300886685e-14,
+        "season_sin": -0.1878911980098486,
+        "season_cos": -0.6131757234242438
       }
     },
     "REGIME_2": {
       "state_index": 2,
       "count": 1206,
-      "pct": 0.36712328767123287,
+      "pct": 0.3670115642118077,
       "means": {
-        "temp_high_f": 67.85161187162608,
-        "temp_low_f": 49.37174731990709,
-        "diurnal_range_f": 18.479864551718997,
-        "humidity_mean_pct": 63.65305098773593,
-        "cloud_cover_mean_pct": 32.385205844394434,
-        "dew_point_mean_f": 42.999288178817054,
-        "pressure_mean_hpa": 1012.6927211855684,
-        "wind_speed_max_mph": 12.728584700511345,
-        "wind_sin": -0.20636511640614086,
-        "wind_cos": 0.5944786083110772,
-        "log_precip": 4.213737136993245e-09,
-        "season_sin": 0.11097635590107618,
-        "season_cos": 0.5934485962511677
+        "temp_high_f": 67.8399909612844,
+        "temp_low_f": 49.352330689182146,
+        "diurnal_range_f": 18.487660272102257,
+        "humidity_mean_pct": 63.674463310825345,
+        "cloud_cover_mean_pct": 32.282359803775634,
+        "dew_point_mean_f": 43.00894757205398,
+        "pressure_mean_hpa": 1012.6907564247892,
+        "wind_speed_max_mph": 12.748399224836339,
+        "wind_sin": -0.21045184978120945,
+        "wind_cos": 0.592429472419199,
+        "log_precip": 3.0194855296650225e-09,
+        "season_sin": 0.11579058664776637,
+        "season_cos": 0.588935702822808
       }
     }
   },
   "transition_matrix": [
     [
-      0.5556171321731319,
-      0.17345737342307538,
-      0.27092549440379277
+      0.5552074070449182,
+      0.1720547671805774,
+      0.27273782577450434
     ],
     [
-      0.09641276860359733,
-      0.8802115402873707,
-      0.0233756911090319
+      0.09642245942849619,
+      0.8801456305502591,
+      0.02343191002124482
     ],
     [
-      0.15006879144290808,
-      0.031959563292039125,
-      0.8179716452650528
+      0.14938304422177098,
+      0.03219324267543033,
+      0.8184237131027987
     ]
   ],
   "hmm_converged": true,
-  "hmm_log_likelihood": -23447.933142236056,
-  "regime_model_sha256": "11a5b7d93dd64408319cbbcac185fc0d1bf72a3f514865b827a1e06206132f85"
+  "hmm_log_likelihood": -23504.81696302961,
+  "regime_model_sha256": "639d928f1235942b1eb25ff03670e3697c2433995f74a4e81bd91302be9d66ec"
 }
